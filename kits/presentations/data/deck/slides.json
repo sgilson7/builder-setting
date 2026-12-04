@@ -1,0 +1,188 @@
+{
+ "_about": "The presentations kit's sample deck. Replace the slides with the project's own; keep the labels (or rewrite their words). Placeholders {v:NAME} are filled from values; a missing value stops the build.",
+ "title": "Making a deck with Builder",
+ "lang": "en",
+ "layout": "talk",
+ "noindex": true,
+ "slot_minutes": [
+  5,
+  8
+ ],
+ "cut_minutes": [
+  2,
+  4
+ ],
+ "values": {
+  "kinds": "nine",
+  "engines": "three"
+ },
+ "labels": {
+  "prev": "‹ Back",
+  "prevName": "Previous slide",
+  "next": "Next ›",
+  "nextName": "Next slide",
+  "pick": "Slides",
+  "count": "{n} / {of}",
+  "notes": "Notes",
+  "notesName": "Speaker notes (N)",
+  "cut": "Short",
+  "cutName": "Only the short version's slides (C)",
+  "theme": "Theme",
+  "auto": "Auto",
+  "light": "Light",
+  "dark": "Dark",
+  "keys": "← → or a clicker · N notes · C short · T theme",
+  "elapsed": "{t}",
+  "tick_ms": 1000,
+  "swipe_px": 60,
+  "minutes": "{m} min",
+  "st_back": "‹ Back",
+  "st_backName": "Previous step",
+  "st_play": "Play",
+  "st_pause": "Pause",
+  "st_next": "Step ›",
+  "st_nextName": "Next step",
+  "st_restart": "Restart",
+  "st_now": "{n}. {t}",
+  "st_count": "Step {n} of {of}",
+  "step_ms": 2200,
+  "everyStep": "Every step, as text",
+  "demo": "Cut to the demo"
+ },
+ "slides": [
+  {
+   "id": "start",
+   "kind": "title",
+   "title": "Making a deck with Builder",
+   "sub": "Slides as data, animations you can step through, and checks that read both",
+   "byline": "The presentations kit's sample",
+   "cut": true,
+   "minutes": 0.5,
+   "notes": "Say what the deck is for and who it is for before anything else."
+  },
+  {
+   "id": "why",
+   "kind": "words",
+   "title": "Why slides as data",
+   "cut": true,
+   "minutes": 1.5,
+   "body": [
+    {
+     "p": "Every deck in this family was rewritten at least once, and most went public after a private review."
+    },
+    {
+     "list": [
+      "The words go out for a rewrite and come back checked",
+      "A public copy is cut from the same source",
+      "A check reads every slide the way a person would"
+     ]
+    },
+    {
+     "note": "The slide kinds: {v:kinds}."
+    }
+   ],
+   "notes": "The reason is the round trip: hand-written pages needed a tag-and-reapply script every time."
+  },
+  {
+   "id": "build",
+   "kind": "stepper",
+   "title": "From slides.json to a page",
+   "svg": "fig/build.svg",
+   "cut": true,
+   "minutes": 1.5,
+   "steps": [
+    {
+     "t": "The slides are written as data, in slides.json.",
+     "at": [
+      130,
+      175
+     ]
+    },
+    {
+     "t": "build_deck.py writes the page and refuses a slide with a missing file or a step with no words.",
+     "at": [
+      450,
+      175
+     ]
+    },
+    {
+     "t": "The page and a plain-text copy come out together, so the deck reads without a browser.",
+     "at": [
+      770,
+      175
+     ]
+    },
+    {
+     "t": "rewrite.py takes every string out for a rewrite and puts it back only if nothing it must keep was lost."
+    }
+   ],
+   "side": [
+    {
+     "p": "A clicker steps through the diagram first, then moves to the next slide."
+    }
+   ],
+   "notes": "Step through with the clicker; under reduced motion it opens on the last step."
+  },
+  {
+   "id": "flow",
+   "kind": "flow",
+   "title": "A system's moving parts, as a FlowScene",
+   "flow": "sample",
+   "minutes": 1.5,
+   "notes": "Play it once and point at the code panel. FlowScene is placed inline, so the deck works opened from disk."
+  },
+  {
+   "id": "checks",
+   "kind": "table",
+   "title": "What the checks read",
+   "minutes": 1,
+   "table": {
+    "head": [
+     "Check",
+     "Fails on"
+    ],
+    "rows": [
+     [
+      "build --check",
+      "a page out of date with slides.json"
+     ],
+     [
+      "test_deck.py",
+      "a missing alt, an off-origin link, a number in the deck's scripts"
+     ],
+     [
+      "deck_check.py",
+      "a slide no key or hash reaches, a console error, text outside the slide, in {v:engines} engines"
+     ]
+    ]
+   },
+   "notes": "Each check has a planted defect that proves it can fail."
+  },
+  {
+   "id": "demo",
+   "kind": "demo",
+   "title": "Show it running",
+   "who": "the deck on a laptop, served with tools/deck/serve.py",
+   "minutes": 1,
+   "steps": [
+    "Press N to show these notes",
+    "Press C for the short version",
+    "Press T to change the theme"
+   ],
+   "back": "Come back to the references slide.",
+   "notes": "Keep the demo short; the deck stays on this slide while you show it."
+  },
+  {
+   "id": "refs",
+   "kind": "refs",
+   "title": "Where it comes from",
+   "minutes": 0.5,
+   "refs": [
+    "The author's Cube Circles talk deck: slides as data, the 16:9 stage, the clicker",
+    "The Game AI deck: notes with minutes, the stepper, the deck check",
+    "The ToyTalk deck: the copy round trip"
+   ],
+   "notes": "Credit the decks the kit came from."
+  }
+ ]
+}

@@ -26,6 +26,7 @@ Tier: 0 light, 1 changes a default, 2 heavy, 3 off-origin or copyleft. Each kit'
 - `mobile/` · 1 · phone, tablet, ipad, iphone, touch, touchscreen
 - `office-intake/` · 0 · word document, powerpoint, excel, spreadsheet, design document, pitch
 - `online/` · 3 · online, multiplayer, play with friends, play with a friend, other computer, different computers
+- `presentations/` · 0 · slides, slide deck, slideshow, presentation, talk, lecture
 - `privacy/` · 1 · my own file, my file, private, privacy, stays on my computer, never leaves
 - `realtime/` · 0 · platformer, jump, arcade, racing, shooter, dodge
 - `saves/` · 1 · save, saved, progress, come back later, pick up where, resume
@@ -62,8 +63,11 @@ The opening entry's Kits table (`tools/journal/ENTRIES.md`) puts every candidate
 | [`flowscene/`](flowscene/) | deck animations of how code runs through a system: boxes, marks along the lines between them, and the code at each step, drawn in SVG from a scene file (the template's journal already ships the engine) | none |
 | [`3d/`](3d/) | a world drawn in 3D with WebGL 2: a camera, lit and outlined shapes, see-through shapes, the pixel size and reduced motion decided in the core; needs `realtime/` | none |
 | [`controllers/`](controllers/) | game controllers beside the keyboard and mouse: one set of actions from every device, a stick dead zone, button names for the device in use, menus by pad, ranked rumble; needs `realtime/` | none |
+| [`presentations/`](presentations/) | web slide decks and talks: slides as data, step-through diagrams, FlowScene and Manim on slides, notes with minutes, a clicker, a short version, a rewrite round trip, a public copy | none |
 
 For drawing, choose by how many sides the reader sees. A board, a chart or a side-on game is `canvas/`'s; a place or a solid the reader looks at from more than one side is `3d/`'s, which brings its own WebGL renderer and draws nothing with the canvas kit.
+
+For a deck or a talk, use `presentations/`; it puts FlowScene and Manim animations on slides. The Manim kit's own deck script is a page of players, with no notes, clicker or 16:9 stage.
 
 For animation, choose by what has to move. A system's requests, replies and events, with the code beside each step, are FlowScene's: they stay text, weigh kilobytes and change with an edit. Mathematics, shapes that turn into other shapes and many objects at once are Manim's: they are rendered to video at build time and cost megabytes. Each kit's README says more, and a deck can use both.
 
@@ -81,4 +85,4 @@ The reference repository runs each kit's core tests inside a copy of the minimal
 
 ## Where the kits come from
 
-The kits collect patterns from games and tools built on Builder or alongside it. Peter (GitHub [ptonkle](https://github.com/ptonkle)), who co-designed Builder, wrote the online transport design, the draw-list renderer and the screenshot path in Mandible and Ape Race. The other sources are the author's own projects: Floodline and Vagrancy (the first transport lessons), Ribbit King, Level Twenty and Raiders of the Lost Mart (online play), Pursuer and Long Time Comin' (realtime input), Slushline (touch screens), Status Trends (privacy), Idle Game and CHUMWORLD (saves), the ToyTalk and SnapClass guides (codebase guides), Chum May Cry (the controllers kit), the author's 3D games, from Long Time Comin' and CHUMWORLD to zoombini pizza and Chum May Cry (the 3D kit, whose WebGL renderer was written fresh because those games' renderers share Peter's skeleton), and Manim Lab, with the SnapClass guide's FlowScene and the MerryQuery deck (Manim animations, and the FlowScene kit, which carries the SnapClass guide's engine at the author's request). Each kit names what it took from which. The code in the kits was written fresh for them.
+The kits collect patterns from games and tools built on Builder or alongside it. Peter (GitHub [ptonkle](https://github.com/ptonkle)), who co-designed Builder, wrote the online transport design, the draw-list renderer and the screenshot path in Mandible and Ape Race. The other sources are the author's own projects: Floodline and Vagrancy (the first transport lessons), Ribbit King, Level Twenty and Raiders of the Lost Mart (online play), Pursuer and Long Time Comin' (realtime input), Slushline (touch screens), Status Trends (privacy), Idle Game and CHUMWORLD (saves), the ToyTalk and SnapClass guides (codebase guides), Chum May Cry (the controllers kit), the author's slide decks from the SnapClass meeting page to the Cube Circles and ToyTalk decks (the presentations kit), the author's 3D games, from Long Time Comin' and CHUMWORLD to zoombini pizza and Chum May Cry (the 3D kit, whose WebGL renderer was written fresh because those games' renderers share Peter's skeleton), and Manim Lab, with the SnapClass guide's FlowScene and the MerryQuery deck (Manim animations, and the FlowScene kit, which carries the SnapClass guide's engine at the author's request). Each kit names what it took from which. The code in the kits was written fresh for them.

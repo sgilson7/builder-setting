@@ -1,0 +1,38 @@
+{
+ "name": "presentations",
+ "for": "web slide decks and talks: slides as data, step-through diagrams and animations, speaker notes with minutes, a clicker, a short version, a rewrite round trip, a public copy",
+ "words": [
+  "slides",
+  "slide deck",
+  "slideshow",
+  "presentation",
+  "talk",
+  "lecture",
+  "speaker notes",
+  "clicker",
+  "keynote",
+  "deck for my",
+  "webslides",
+  "present to"
+ ],
+ "not": [
+  "talk to",
+  "talking",
+  "talks to",
+  "slide down",
+  "playground slide",
+  "deck of cards",
+  "card deck",
+  "deck builder",
+  "deckbuilder"
+ ],
+ "tier": 0,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [],
+ "files": [
+  "tools/deck/build_deck.py",
+  "deck/talk/talk.js"
+ ],
+ "card": "kits.presentations.when-to-use-it"
+}
