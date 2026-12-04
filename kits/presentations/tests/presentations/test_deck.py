@@ -40,6 +40,7 @@ class Sample(unittest.TestCase):
         (self.tmp / "data").mkdir()
         shutil.copytree(KIT / "data" / "deck", self.tmp / "data" / "deck")
         quiet(assemble.main, BUILDER, self.tmp / "deck")
+        (self.tmp / "deck" / "flows").mkdir(exist_ok=True)   # empty in the kit, so git doesn't keep it
         shutil.copy2(BUILDER / "kits" / "flowscene" / "deck" / "flows" / "sample.json", self.tmp / "deck" / "flows" / "sample.json")
         self.slides = self.tmp / "data" / "deck" / "slides.json"
 

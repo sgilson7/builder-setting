@@ -25,6 +25,7 @@ def main(argv):
         shutil.copytree(KIT / "data" / "deck", tmp / "data" / "deck")
         py = sys.executable
         subprocess.run([py, str(tmp / "tools/deck/assemble.py"), str(builder), str(tmp / "deck")], check=True, stdout=subprocess.DEVNULL)
+        (tmp / "deck" / "flows").mkdir(exist_ok=True)   # empty in the kit, so git doesn't keep it
         shutil.copy2(builder / "kits/flowscene/deck/flows/sample.json", tmp / "deck/flows/sample.json")
         subprocess.run([py, str(tmp / "tools/deck/build_deck.py")], check=True, stdout=subprocess.DEVNULL)
         env = {**os.environ, "DECK_ENGINES": os.environ.get("DECK_ENGINES", "chromium")}
