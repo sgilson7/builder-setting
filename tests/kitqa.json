@@ -1,5 +1,5 @@
 {
- "written_by": "blind subagents, 2026-12-04: 38 cases for the first ten kits; 8 for the 3d kit; 8 for the controllers kit",
+ "written_by": "blind subagents, 2026-12-04: 38 cases for the first ten kits; 8 each for the 3d, controllers and presentations kits",
  "cases": [
   {
    "q": "a tic tac toe game my students can play against each other from different chromebooks",
@@ -425,6 +425,83 @@
    "also": [],
    "not": [
     "controllers"
+   ]
+  },
+  {
+   "q": "i need a web slide deck for my 20 min conference talk with speaker notes and timings, plus a 5 minute lightning version of the same talk",
+   "expect": [
+    "presentations"
+   ],
+   "also": [],
+   "not": []
+  },
+  {
+   "q": "Make me lecture slides for my calc class where the riemann sum animation plays step by step as I click through",
+   "expect": [
+    "presentations"
+   ],
+   "also": [
+    "manim"
+   ],
+   "not": []
+  },
+  {
+   "q": "can you build my thesis defense presentation so each slide walks through how a request goes from the browser to the api to the database, and I can advance it with my phone as a clicker",
+   "expect": [
+    "presentations"
+   ],
+   "also": [
+    "flowscene",
+    "mobile"
+   ],
+   "not": []
+  },
+  {
+   "q": "I want to turn my workshop talk into html slides, send the wording out to my coauthor to rewrite, then drop their edits back in and post a public version on my lab website",
+   "expect": [
+    "presentations"
+   ],
+   "also": [],
+   "not": []
+  },
+  {
+   "q": "need a browser presentaton for a guest lecture explaining our research codebase, with notes that tell me how many minutes each part should take",
+   "expect": [
+    "presentations"
+   ],
+   "also": [
+    "codebase-guide"
+   ],
+   "not": []
+  },
+  {
+   "q": "a mystery game where you talk to villagers and pick dialogue options, and it saves your progress between sessions",
+   "expect": [
+    "saves"
+   ],
+   "also": [],
+   "not": [
+    "presentations"
+   ]
+  },
+  {
+   "q": "roguelike deck builder card game you can play online against a friend",
+   "expect": [
+    "online"
+   ],
+   "also": [],
+   "not": [
+    "presentations"
+   ]
+  },
+  {
+   "q": "physics toy for my 4th graders where you drop balls down a playground slide and change how steep it is",
+   "expect": [
+    "canvas"
+   ],
+   "also": [],
+   "not": [
+    "presentations"
    ]
   }
  ]

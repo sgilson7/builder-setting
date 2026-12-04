@@ -500,6 +500,26 @@ fresh; kit_copy
 plant "$WORK/kits/controllers/web/pad.js" "(b.pressed ? 1 : 0)" "(b.pressed ? 1 : b.value > 0.5 ? 1 : 0)"
 expect_failure "a number written into pad.js" "pad.js" kits controllers
 
+# The presentations kit: the build's placeholder rule, the round trip's kept
+# tokens, the public copy's banned strings, and the deck's clicker in the browser.
+deck_tests() { BUILDER_HOME="$ROOT" "$PY" -m unittest discover -s "$WORK/kits/presentations/tests/presentations"; }
+
+fresh; kit_copy
+plant "$WORK/kits/presentations/tools/deck/build_deck.py" "            if m[1] not in self.values:" "            if m[1] not in self.values and False:"
+expect_failure "a deck placeholder with no value let through" "test_a_placeholder_with_no_value_stops_the_build" deck_tests
+
+fresh; kit_copy
+plant "$WORK/kits/presentations/tools/deck/rewrite.py" "        lost = [k for k in KEEP.findall(text) if k not in new]" "        lost = []"
+expect_failure "a rewrite that loses a placeholder let back in" "test_a_rewrite_that_loses_a_placeholder_is_refused" deck_tests
+
+fresh; kit_copy
+plant "$WORK/kits/presentations/tools/deck/publish.py" "    hits = leaks(files, banned)" "    hits = []"
+expect_failure "a public deck copy that ignores the banned strings" "test_a_banned_string_stops_the_copy_and_writes_nothing" deck_tests
+
+fresh; kit_copy
+plant "$WORK/kits/presentations/deck/talk/talk.js" 'const fwd = ["ArrowRight", "PageDown", " ", "ArrowDown"]' 'const fwd = ["PageDown", " ", "ArrowDown"]'
+expect_failure "a deck the clicker can't move through" "reaches every slide in order" "$PY" "$WORK/kits/presentations/tests/presentations/check_sample.py" --builder "$ROOT"
+
 # The style pack and the art pipeline live in template/, not the example.
 mkdir -p "$WORK/leak/template/styles/default" "$WORK/leak/template/web"
 cp "$ROOT/template/styles/default/palette.json" "$WORK/leak/template/styles/default/"

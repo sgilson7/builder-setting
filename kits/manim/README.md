@@ -15,6 +15,8 @@ Measured in Manim Lab, which rebuilt two deck animations beside their originals:
 
 Use it where the animation *is* the explanation and changes rarely. For boxes and arrows that change with the text, keep drawing them in the page: for how code runs through a system, with the code beside each step, use [`kits/flowscene/`](../flowscene/), which draws in SVG from a scene file. A deck can use both.
 
+For a talk or a deck of slides, with notes, a clicker that steps an animation before moving on, and a 16:9 stage, put the players on slides with [`kits/presentations/`](../presentations/).
+
 ## Where it comes from
 
 Manim Lab (2026-11), a Builder project that tried Manim for the SnapClass guide's FlowScene animations and the MerryQuery deck's stepper. It rebuilt one of each beside its original, added three discrete-maths animations FlowScene could not draw, and then made thirty-seven for CSC 226 and published them as a site; `sitepages.py`, `publish.py`, `page.js` and `SCENE-BRIEF.md` come from that site. `deck.js` and `deck.css` follow the MerryQuery deck's slides. The palette in `data/manim/theme.json` is those two decks' colours. `tools/manim/geometry.py` ports FlowScene's border-to-border edge rule (the SnapClass guide's `engine.js`, lines 102 to 120). Comments that cite `Manim Lab R2.1` and similar refer to rows of that project's `SECOND-ORDER.md`. The rest was written for the lab.

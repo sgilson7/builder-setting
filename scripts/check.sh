@@ -9,7 +9,7 @@
 # 3b. the context hooks, the template's 300k compaction cap and the journal's animations pass their tests
 # 4. the blank template passes its own check, and each of its breaks is caught
 # 5. the minimal example passes its own check, and each of its breaks is caught
-# 6. the office-intake, codebase-guide, manim and flowscene kits' tests pass
+# 6. the office-intake, codebase-guide, manim, flowscene and presentations kits' tests pass
 # 7. each kit's core code passes the project's checks inside a copy of the example
 # 8. each planted defect is caught by the check meant to catch it
 set -euo pipefail
@@ -69,6 +69,10 @@ step "kits/manim: its tests (no Manim needed)"
 step "kits/flowscene: its scene files and tests"
 "$PY" kits/flowscene/tools/flowscene/check.py
 "$PY" -m unittest discover -s kits/flowscene/tests/flowscene
+
+step "kits/presentations: its tests, and the sample deck in the browser (Chromium)"
+"$PY" -m unittest discover -s kits/presentations/tests/presentations
+"$PY" kits/presentations/tests/presentations/check_sample.py
 
 step "kits: scripts/check-kits.sh"
 ./scripts/check-kits.sh

@@ -1,0 +1,7 @@
+<svg viewBox="0 0 900 240" role="img" aria-labelledby="build-t" xmlns="http://www.w3.org/2000/svg"><title id="build-t">How a deck is built: slides.json goes through build_deck.py into the page, and rewrite.py takes its words out for a rewrite and back</title>
+  <g data-s="0"><rect class="box" x="20" y="80" width="220" height="80" rx="10"/><text x="130" y="126" text-anchor="middle">slides.json</text></g>
+  <g data-s="1"><path class="line" d="M240 120 H340"/><rect class="box" x="340" y="80" width="220" height="80" rx="10"/><text x="450" y="126" text-anchor="middle">build_deck.py</text></g>
+  <g data-s="2"><path class="line" d="M560 120 H660"/><rect class="box" x="660" y="80" width="220" height="80" rx="10"/><text x="770" y="116" text-anchor="middle">index.html</text><text x="770" y="140" text-anchor="middle">deck.txt</text></g>
+  <g data-s="3"><path class="line" d="M130 80 V30 H450 V80"/><text x="290" y="22" text-anchor="middle">rewrite.py out, then in</text></g>
+  <circle class="tok" r="10" cx="0" cy="0"/>
+</svg>
