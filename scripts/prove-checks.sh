@@ -482,6 +482,24 @@ fresh; kit_copy
 plant "$WORK/kits/3d/web/gl3d.js" "i += layout.draw_values" "i += 4"
 expect_failure "a number written into the 3D renderer" "gl3d.js" kits 3d
 
+# The controllers kit: the dead zone, a tap lost between ticks, a weak rumble
+# cutting a strong one, and a number in pad.js (read by the page scan).
+fresh; kit_copy
+plant "$WORK/kits/controllers/crates/core/src/controls.rs" "if v.abs() < ONE * self.controls.dead_zone_pct / 100 {" "if v.abs() < ONE * self.controls.dead_zone_pct / 1000 {"
+expect_failure "a dead zone ten times too small" "a_stick_inside_the_dead_zone_is_still" kits controllers
+
+fresh; kit_copy
+plant "$WORK/kits/controllers/crates/core/src/controls.rs" "tapped[i] = (*b && !was) || self.pad_tapped.get(i).copied().unwrap_or(false);" "tapped[i] = (*b && !was) && self.pad_tapped.get(i).copied().unwrap_or(false);"
+expect_failure "a pad tap lost between ticks" "a_tap_between_ticks_counts_once" kits controllers
+
+fresh; kit_copy
+plant "$WORK/kits/controllers/crates/core/src/controls.rs" "if tick < self.rumble_until && spec.rank < self.rumble_rank {" "if tick < self.rumble_until && spec.rank < self.rumble_rank && false {"
+expect_failure "a weak rumble that cuts a strong one short" "a_weak_rumble_never_cuts_a_strong_one_short" kits controllers
+
+fresh; kit_copy
+plant "$WORK/kits/controllers/web/pad.js" "(b.pressed ? 1 : 0)" "(b.pressed ? 1 : b.value > 0.5 ? 1 : 0)"
+expect_failure "a number written into pad.js" "pad.js" kits controllers
+
 # The style pack and the art pipeline live in template/, not the example.
 mkdir -p "$WORK/leak/template/styles/default" "$WORK/leak/template/web"
 cp "$ROOT/template/styles/default/palette.json" "$WORK/leak/template/styles/default/"

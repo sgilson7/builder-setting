@@ -1,5 +1,5 @@
 {
- "written_by": "blind subagents, 2026-12-04: 38 cases for the first ten kits; 8 for the 3d kit",
+ "written_by": "blind subagents, 2026-12-04: 38 cases for the first ten kits; 8 for the 3d kit; 8 for the controllers kit",
  "cases": [
   {
    "q": "a tic tac toe game my students can play against each other from different chromebooks",
@@ -342,6 +342,89 @@
    ],
    "not": [
     "3d"
+   ]
+  },
+  {
+   "q": "my kids want to play our pong game with the xbox controllers we have plugged into the classroom computers",
+   "expect": [
+    "controllers"
+   ],
+   "also": [
+    "realtime"
+   ],
+   "not": []
+  },
+  {
+   "q": "can you make a platformer where you jump with A on a gamepad or space on the keyboard, and the on screen hints should say the right button",
+   "expect": [
+    "controllers"
+   ],
+   "also": [
+    "realtime"
+   ],
+   "not": []
+  },
+  {
+   "q": "i want my racing game to work with a ps5 controler and make it vibrate when you crash into a wall",
+   "expect": [
+    "controllers"
+   ],
+   "also": [
+    "realtime",
+    "3d"
+   ],
+   "not": []
+  },
+  {
+   "q": "Two-player tank battle on one laptop where one kid uses the keyboard and the other uses a plug-in gamepad, and you can pick options on the start menu with the d-pad.",
+   "expect": [
+    "controllers"
+   ],
+   "also": [
+    "realtime",
+    "canvas"
+   ],
+   "not": []
+  },
+  {
+   "q": "my character keeps drifting when I'm not touching the joystick on my switch pro controller, can the game ignore tiny stick movements and let me remap the buttons",
+   "expect": [
+    "controllers"
+   ],
+   "also": [
+    "realtime"
+   ],
+   "not": []
+  },
+  {
+   "q": "build a plant growth experiment tracker where my 7th graders log heights for the control group and the fertilizer group each day and save it",
+   "expect": [
+    "saves"
+   ],
+   "also": [],
+   "not": [
+    "controllers"
+   ]
+  },
+  {
+   "q": "a simple air traffic controller game where you click planes on the radar and drag them to the runway before they crash",
+   "expect": [
+    "canvas"
+   ],
+   "also": [],
+   "not": [
+    "controllers"
+   ]
+  },
+  {
+   "q": "quiz show page I can run from my phone like a remote while the questions show up on the classroom projector",
+   "expect": [
+    "mobile",
+    "online"
+   ],
+   "also": [],
+   "not": [
+    "controllers"
    ]
   }
  ]

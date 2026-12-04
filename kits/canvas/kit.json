@@ -14,7 +14,9 @@
   "board",
   "circle",
   "shape",
-  "look like"
+  "look like",
+  "radar",
+  "drag them"
  ],
  "not": [
   "draw a card"

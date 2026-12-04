@@ -348,6 +348,7 @@
  {
   "q": "which kits exist and what each changes",
   "cards": [
+   "kits.readme.kit-index",
    "kits.readme.the-kits",
    "kits.readme"
   ]

@@ -1,0 +1,13 @@
+{
+ "name": "controllers",
+ "for": "game controllers (Xbox, PlayStation and other standard pads) beside the keyboard and mouse: mapping, dead zone, button names per device, menus by pad, rumble",
+ "words": ["controller", "gamepad", "game pad", "joystick", "xbox", "playstation", "ps5", "dualsense", "switch pro", "couch", "rumble", "vibration", "thumbstick"],
+ "not": ["controller of the", "air traffic controller", "flight controller"],
+ "tier": 0,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [],
+ "needs": ["realtime"],
+ "files": ["crates/core/src/controls.rs", "web/pad.js"],
+ "card": "kits.controllers.when-to-use-it"
+}

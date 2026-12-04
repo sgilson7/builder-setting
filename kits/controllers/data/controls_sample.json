@@ -1,0 +1,4 @@
+{
+ "_about": "The controllers sample's words. {use} and {jump} become the button names for the device in use.",
+ "prompt": "Press {use} to ring the bell, or {jump} for a big ring."
+}

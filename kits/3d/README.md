@@ -8,7 +8,7 @@ When the reader looks at a place or an object from more than one side: a pond, a
 
 It came from the author's 3D games: Long Time Comin', CHUMWORLD and its arena, Chumontillado and Choomstar, Raiders of the Lost Mart, Mage Tower Battle, zoombini pizza, Chum May Cry and Large Flat Escape. A survey of those games found that they share one design and differ in small choices. The kit carries the shared design and picks one default for each choice.
 
-## What it changes
+## Reference defaults
 
 No reference default. It is how a 3D page meets D2 (no floats in the core: positions, matrices and colours are Q16 whole numbers), D3 (no number in page JavaScript; shaders in `data/shaders/` hold none but 0 and 1 and take every value as a uniform) and D17 (nothing stored). The shaders read the core's whole numbers as integer attributes and turn them into numbers with one uniform, `uOne`, so the GPU sees the exact values the core's tests see.
 
