@@ -48,7 +48,7 @@ START = [
     "docs.procedure", "docs.procedure.p2", "docs.procedure.p3",
     "docs.journal.the-opening-entry",
     "entries.kinds", "entries.kinds.p2", "entries.kinds.p3",
-    "kits.readme.the-kits",
+    "kits.readme.kit-index",
 ]
 
 STOP = set("""a an the and or of to in on for with by is are be it this that as at from how what when where which

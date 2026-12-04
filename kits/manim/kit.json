@@ -1,0 +1,27 @@
+{
+ "name": "manim",
+ "for": "animations rendered with Manim for decks, journals or a site: maths and shapes that move",
+ "words": [
+  "manim",
+  "math animation",
+  "animate the math",
+  "animated proof",
+  "geometry animation",
+  "shapes that change",
+  "transform",
+  "3blue1brown",
+  "animated explanation",
+  "turning into",
+  "turns into",
+  "morph"
+ ],
+ "not": [],
+ "tier": 2,
+ "page_bytes": 4500000,
+ "download": "Manim, LaTeX and FFmpeg in a venv",
+ "changes": [],
+ "files": [
+  "tools/manim/render.py"
+ ],
+ "card": "kits.manim.when-to-use-it-and-when-not"
+}

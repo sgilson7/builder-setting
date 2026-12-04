@@ -1,0 +1,39 @@
+{
+ "name": "realtime",
+ "for": "games with a fixed tick: smooth movement, pointer lock, integer maths, seeded chance",
+ "words": [
+  "platformer",
+  "jump",
+  "arcade",
+  "racing",
+  "shooter",
+  "dodge",
+  "chase",
+  "steer",
+  "smooth movement",
+  "real time",
+  "real-time",
+  "mouse look",
+  "first person",
+  "keyboard controls",
+  "wasd",
+  "fast-paced",
+  "action game",
+  "simulation",
+  "fly",
+  "shoot",
+  "smooth",
+  "feel"
+ ],
+ "not": [],
+ "tier": 0,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [],
+ "files": [
+  "crates/core/src/ticks.rs",
+  "crates/core/src/fx.rs",
+  "web/input.js"
+ ],
+ "card": "kits.realtime.what-it-changes"
+}

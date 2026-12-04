@@ -35,6 +35,12 @@ about whether an entry is right:
   came from; the page is up to date with flows/ (tools/journal/animate.py), and
   no scene file is left unplaced;
 - every *plan* and *mockups* entry holds a picture or an animation.
+- the opening entry holds a Kits table (data-kits, ENTRIES.md rule 15) with every
+  kit tools/kits.py proposes for the description in a band; every kit the brief's
+  Kits section names is in *use*, and none is under `none`; every kit whose files
+  are in the project has a *use* row; and each *use* row's permission covers the
+  kit's tier: tier 0, `named`, `autonomy` (Kits or Plan line), or an answered
+  question. Tier 3 needs an answered question.
 
 On CI the journal is usually absent, since it is never pushed; a missing
 journal is then reported and not failed. Everywhere else it fails.
@@ -54,6 +60,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 from notebook_check import cells, rows  # noqa: E402
 import ask  # noqa: E402
+import kits  # noqa: E402
 
 ENTRY = re.compile(r"<article\b[^>]*>", re.I)
 BLOCK = re.compile(r"(<article\b[^>]*>)(.*?)</article>", re.I | re.S)
@@ -184,6 +191,66 @@ def references(brief):
     return [n.strip() for n in re.findall(r"^\s*[-*]\s+\*\*(.+?)\*\*", "\n".join(section(brief, "references") or []), re.M)]
 
 
+KIT_ROW = re.compile(r"<tr\b([^>]*\bdata-kit=[^>]*)>", re.I)
+QID = re.compile(r"^[A-Z]{1,4}-Q\d+$")
+
+
+def kit_problems(root, brief, opening_html, answers):
+    """The opening entry's Kits table against the brief, Builder's kits and the project's files."""
+    if "data-kits" not in opening_html:
+        return ["the opening entry has no Kits table (<table data-kits>): run python3 tools/kits.py --match and say, "
+                "kit by kit, which you will use, which wait for the person and which you left out (CLAUDE.md rule 26)"]
+    try:
+        manifest = kits.manifests()
+    except SystemExit as e:
+        return [str(e)]
+    rows = {}
+    for m in KIT_ROW.finditer(opening_html):
+        a = {k.lower(): (v or "") for k, v in ATTR.findall(m.group(1))}
+        rows[a.get("data-kit", "")] = a
+    problems = []
+    for name, a in rows.items():
+        if name not in manifest:
+            problems.append(f"the Kits table names {name!r}, which is not one of Builder's kits")
+        if a.get("data-band") not in ("use", "ask", "out"):
+            problems.append(f"the Kits table's row for {name} has band {a.get('data-band')!r}; use use, ask or out")
+    for name, _, _ in kits.match(kits.description(brief), manifest):
+        if name not in rows:
+            problems.append(f"tools/kits.py proposes {name}/ for this description, and the Kits table does not say "
+                            "whether you will use it, are waiting for the person, or left it out")
+    names = kits.named(brief)
+    if isinstance(names, list):
+        for n in names:
+            if rows.get(n, {}).get("data-band") != "use":
+                problems.append(f"BRIEF.md's Kits section names {n}, and the Kits table does not have it in use")
+    for name, k in manifest.items():
+        band = rows.get(name, {}).get("data-band")
+        if names == "none" and band == "use":
+            problems.append(f"BRIEF.md's Kits section says none, and the Kits table uses {name}")
+        if kits.copied(root, k) and band != "use":
+            problems.append(f"{', '.join(kits.copied(root, k))} from the {name} kit is in the project, "
+                            "and the Kits table has no use row for it")
+        if band != "use" or k["tier"] == 0:
+            continue
+        permit = rows[name].get("data-permit", "").strip()
+        if QID.match(permit):
+            if not answers.get(permit, {}).get("choice"):
+                problems.append(f"the Kits table uses {name} (tier {k['tier']}) on {permit}, which has no recorded answer")
+        elif k["tier"] == 3:
+            problems.append(f"the Kits table uses {name}, a tier 3 kit, without an answered question; it always waits for the person")
+        elif permit == "named":
+            if not (isinstance(names, list) and name in names):
+                problems.append(f"the Kits table uses {name} as named, and BRIEF.md's Kits section does not name it")
+        elif permit == "autonomy":
+            if k["tier"] > kits.allowed_tier(brief):
+                problems.append(f"the Kits table uses {name} (tier {k['tier']}) on autonomy, and BRIEF.md's Autonomy "
+                                f"Kits and Plan lines allow tier {kits.allowed_tier(brief)}")
+        else:
+            problems.append(f"the Kits table uses {name} (tier {k['tier']}) with no permission: data-permit must be named, "
+                            "autonomy or an answered question ID")
+    return problems
+
+
 def triage_numbers(root):
     path = root / "TRIAGE.md"
     found, header = set(), None
@@ -295,6 +362,9 @@ def main(root):
         if a.get("data-kind") == "intake" and "<blockquote" not in body:
             problems.append(f"intake entry {a.get('id')} does not quote the input it reads (a blockquote, word for word)")
     opening = " ".join(text_of(b) for a, b, _ in found_blocks if a.get("data-kind") == "reading").lower()
+    opening_html = " ".join(b for a, b, _ in found_blocks if a.get("data-kind") == "reading" and "data-blank" not in a)
+    if opening_html:
+        problems += kit_problems(root, brief, opening_html, answers)
     for name in references(brief):
         if name.lower() not in opening:
             problems.append(f"BRIEF.md names {name} under References, and the opening entry does not say what it took from it")

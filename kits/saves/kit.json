@@ -1,0 +1,35 @@
+{
+ "name": "saves",
+ "for": "progress that survives a reload and a deploy; a file the player keeps",
+ "words": [
+  "save",
+  "saved",
+  "progress",
+  "come back later",
+  "pick up where",
+  "resume",
+  "keep my score",
+  "high score",
+  "unlock",
+  "remember where",
+  "left off",
+  "start over",
+  "come back tomorrow",
+  "still there",
+  "next time"
+ ],
+ "not": [
+  "save the"
+ ],
+ "tier": 1,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [
+  "D17"
+ ],
+ "files": [
+  "web/save/store.js",
+  "crates/core/src/save.rs"
+ ],
+ "card": "kits.saves.what-it-changes"
+}

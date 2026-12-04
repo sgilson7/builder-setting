@@ -166,6 +166,11 @@ figcaption b { color: var(--fg); }
         <p>The one rule here, that the count stays between 0 and the maximum and moves by the step, lives in <code>crates/core/src/counter.rs</code> and is tested there with values worked out by hand. The shim passes values and decides nothing. The page draws the view the core returns, including whether Add and Remove are enabled, and holds no number of its own. The brief approves the plan in advance, so I build without stopping and the person's gate is using the page; I may not push or deploy.</p>
         <h4>What this project adds or changes</h4>
         <p>Nothing in <code>BUILDER-SPEC.md</code>'s change table, and no kit. The maximum and the step are presentation of the brief's choice, read from <code>data/counter.json</code> and checked by the core.</p>
+        <h4>Kits</h4>
+        <p><code>tools/kits.py --match</code> proposed no kit for this description, and I added none: a counter needs no drawing, no saving and nothing off the page.</p>
+        <div class="tbl"><table data-kits>
+          <tr><th>Kit</th><th>Band</th><th>Why</th><th>Cost, and what it changes</th><th>Permission</th></tr>
+        </table></div>
         <h4>Measured before any edit</h4>
         <p>The copied template passes its own <code>./scripts/check.sh</code>; the reference repository runs that check on every commit.</p>
         <h4>Rules I will hold to</h4>

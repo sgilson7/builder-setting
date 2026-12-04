@@ -1,0 +1,27 @@
+{
+ "name": "flowscene",
+ "for": "animations of how code runs through a system: requests between boxes, the code at each step",
+ "words": [
+  "request",
+  "server",
+  "service",
+  "microservice",
+  "data flow",
+  "flows through",
+  "pipeline",
+  "sequence diagram",
+  "how data moves",
+  "client",
+  "api",
+  "backend"
+ ],
+ "not": [],
+ "tier": 0,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [],
+ "files": [
+  "deck/flowscene/engine.js"
+ ],
+ "card": "kits.flowscene.flowscene-or-manim"
+}

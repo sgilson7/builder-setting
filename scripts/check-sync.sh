@@ -23,6 +23,7 @@ scripts/journal_check.py
 scripts/context_check.py
 scripts/quiet.sh
 tools/ask.py
+tools/kits.py
 tools/tokens.py
 tools/digest.py
 tools/context/after_compact.py

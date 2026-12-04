@@ -48,7 +48,8 @@ steps = ["context", "journal"]
 
 [[rule]]
 name = "the journal's tools"
-files = ["tools/journal/**", "scripts/journal_check.py"]
+# tools/kits.py: the journal check holds the opening entry's Kits table to it
+files = ["tools/journal/**", "scripts/journal_check.py", "tools/kits.py"]
 steps = ["journal"]
 
 [[rule]]

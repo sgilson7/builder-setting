@@ -5,6 +5,7 @@
 # 2. every relative link in the Markdown resolves
 # 3. the default style pack stays inside template/styles/
 # 3a. Builder's cards are in order, and BuilderQA finds a right card in the top five for each question
+# 3c. every kit has a kit.json, the kit index is current and fits one card, and KitQA's requests bring up their kits
 # 3b. the context hooks, the template's 300k compaction cap and the journal's animations pass their tests
 # 4. the blank template passes its own check, and each of its breaks is caught
 # 5. the minimal example passes its own check, and each of its breaks is caught
@@ -34,6 +35,10 @@ step "style leak: scripts/check-style-leak.py"
 step "cards: template/tools/ask.py --check, and BuilderQA (tests/builderqa.json)"
 "$PY" template/tools/ask.py --check
 "$PY" template/tools/ask.py --qa tests/builderqa.json
+
+step "kits: template/tools/kits.py --check, and KitQA (tests/kitqa.json)"
+"$PY" template/tools/kits.py --check
+"$PY" template/tools/kits.py --qa tests/kitqa.json
 
 step "context hooks, compaction cap and journal animations: tests/test_context_tools.py, tests/test_journal_animate.py"
 "$PY" -m unittest discover -s tests -p test_context_tools.py

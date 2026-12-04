@@ -1,0 +1,31 @@
+{
+ "name": "mobile",
+ "for": "touch screens: phones and tablets, pointer events, a manifest, a tablet pass",
+ "words": [
+  "phone",
+  "tablet",
+  "ipad",
+  "iphone",
+  "touch",
+  "touchscreen",
+  "tap",
+  "swipe",
+  "mobile",
+  "home screen"
+ ],
+ "not": [
+  "touch base",
+  "touching base"
+ ],
+ "tier": 1,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [
+  "D4",
+  "D7"
+ ],
+ "files": [
+  "web/manifest.webmanifest"
+ ],
+ "card": "kits.mobile.what-it-changes"
+}

@@ -10,6 +10,40 @@ Each kit says three things in its README:
 
 A kit never changes a Builder requirement. When a project copies a kit that changes a reference default, it records the change in the table at the end of its own `BUILDER-SPEC.md` ("Changes to the defaults in this project") and in `SECOND-ORDER.md`. A kit's README gives the row to paste.
 
+## Kit index
+
+One line per kit: its tier and the first of the words a person uses for it. At the start of a project, `python3 tools/kits.py --match` reads the brief's description against every kit's `kit.json` and proposes candidates; the agent reads each one's card and keeps or drops it with a reason, and the opening entry of the journal shows the result (see "Choosing kits at the start" below).
+
+<!-- KIT INDEX: tools/kits.py --write-index -->
+Tier: 0 light, 1 changes a default, 2 heavy, 3 off-origin or copyleft. Each kit's `kit.json` has all its words.
+
+- `canvas/` · 0 · draw, drawing, sprite, canvas, pixel, tile
+- `codebase-guide/` · 0 · codebase, repository, repo, existing code, how this code works, explain the code
+- `flowscene/` · 0 · request, server, service, microservice, data flow, flows through
+- `manim/` · 2 · manim, math animation, animate the math, animated proof, geometry animation, shapes that change
+- `mobile/` · 1 · phone, tablet, ipad, iphone, touch, touchscreen
+- `office-intake/` · 0 · word document, powerpoint, excel, spreadsheet, design document, pitch
+- `online/` · 3 · online, multiplayer, play with friends, play with a friend, other computer, different computers
+- `privacy/` · 1 · my own file, my file, private, privacy, stays on my computer, never leaves
+- `realtime/` · 0 · platformer, jump, arcade, racing, shooter, dodge
+- `saves/` · 1 · save, saved, progress, come back later, pick up where, resume
+<!-- /KIT INDEX -->
+
+## Choosing kits at the start
+
+Each kit has a `kit.json`: what it is for, the words a person uses for it (not the tool's name), phrases that look like a match and are not, its tier, what it costs and changes, the files a copy leaves in a project, and the card that says when to use it. `tools/kits.py --check` fails when a kit has none, when one is malformed, or when the index above is out of date or longer than one card, so a new kit always reaches the start pack.
+
+The tier decides what the agent may copy without asking:
+
+| Tier | What puts a kit there | Copied without the person's answer when |
+| --- | --- | --- |
+| 0 | light, and changes no reference default | always |
+| 1 | changes a reference default | Autonomy's Kits line is `defaults` or wider, the plan is approved in advance, or the brief names it |
+| 2 | heavy: over 1 MB in the page, a download over 50 MB, or an install outside the project | the Kits line is `any but off-origin`, the plan is approved in advance, or the brief names it |
+| 3 | reaches off the origin (R7), carries a copyleft licence, or moves what children type between devices | never: it waits for the person's answer, even when named |
+
+The opening entry's Kits table (`tools/journal/ENTRIES.md`) puts every candidate in one of three bands, *use*, *ask* or *out*, each with a reason; a kit waiting in *ask* does not stop the build. `scripts/journal_check.py` fails an opening entry with no Kits table, a candidate in no band, a kit the brief names that is not used, a kit whose files are in the project without a *use* row, and a *use* row above tier 0 without its permission. `tests/kitqa.json` holds requests written by an agent that never saw the word lists, each with the kits it should bring up, and requests that need no kit, some using a kit's word in another sense ("save the princess"); `tools/kits.py --qa` fails on a kit not proposed or a kit proposed for a request that needs none.
+
 ## The kits
 
 | Kit | For | Changes |

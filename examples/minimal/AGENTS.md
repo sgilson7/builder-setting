@@ -26,7 +26,7 @@
 ## The design journal
 
 13. Keep the design journal unless `BRIEF.md`'s Journal section says `none`. Start it with `python3 tools/journal/new_journal.py`; it lives beside the project (by default `../<this folder>-journal/`) as its own repository and is never pushed. `tools/journal/ENTRIES.md` says what each kind of entry holds. Show each moving part of the build (a request through the system, a turn of the loop, a deploy, a tree choosing) as an animation, not a still: a scene in the journal's `flows/`, placed by `python3 tools/journal/animate.py`, with its steps taken from the code or a run wherever they can be.
-14. Before writing `PLAN.md`, open every project `BRIEF.md` names under References (its digest, when it has one), then write the journal's opening entry: read Builder (through the start pack, rule 19), the brief and those references back to the person, with numbered rules and what holds each, the question prefix, where you stop, and your questions. When the person answers, each rule that applies to every later session goes under "Rules agreed for this project" below, and each rule the core can enforce becomes a test.
+14. Before writing `PLAN.md`, open every project `BRIEF.md` names under References (its digest, when it has one), then write the journal's opening entry: read Builder (through the start pack, rule 19), the brief and those references back to the person, with numbered rules and what holds each, the kits you will use (rule 26), the question prefix, where you stop, and your questions. When the person answers, each rule that applies to every later session goes under "Rules agreed for this project" below, and each rule the core can enforce becomes a test.
 15. Every decision put to the person, visible change, divergence from the plan and deploy gets a journal entry when it happens, citing its rows (T4, R2.3, XX-Q5). Never remove an entry. `scripts/journal_check.py` checks the form; commit in the journal's repository after each change, and republish it if it has an address.
 16. Put questions to the person as answer chips in the journal (`decisions.json`, drawn by `tools/journal/decisions.py`), each with a default, never as a list to answer in chat. When the person says the answers are in the journal, read them there and record them with `decisions.py --answers`.
 
@@ -46,6 +46,10 @@ Each model call re-reads the whole context, so what is read once is paid for on 
 23. Before a handoff, run `python3 tools/tokens.py` and quote its row in `HANDOFF.md`.
 24. Get your own work back by pointer, not by re-reading it. In `STATE.md`, name the files and line ranges the next step needs (`path:line`), not their contents. After a compaction or in a new session, open only those lines; before reading a long file again, read its outline (`grep -n "^def \|^fn \|^## "`) and open only the part you need.
 25. Change a file of more than about 200 lines with edits, not by writing it again whole: a whole rewrite sends all of it again, and it stays in the context. When a rewrite is really needed, add a `SECOND-ORDER.md` row saying why.
+
+## Kits
+
+26. Before the opening entry, run `python3 tools/kits.py --match`. It proposes kits from the description's words and says what each needs before it is copied; it does not decide. Read each candidate's card, add any kit the words missed, and put every candidate in the opening entry's Kits table (`tools/journal/ENTRIES.md`) as *use*, *ask* (waiting for the person's answer, with a chip) or *out*, each with a reason in the person's terms. Copy a kit above tier 0 only with the permission its row names: the brief names it, Autonomy's Kits or Plan line allows its tier, or the person answered its chip. A tier 3 kit always waits for an answer. A kit waiting in *ask* does not stop the build: build what does not need it. `scripts/journal_check.py` checks the table against the brief and the project's files.
 
 ## Rules agreed for this project
 
