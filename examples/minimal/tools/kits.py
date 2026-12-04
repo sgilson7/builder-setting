@@ -58,10 +58,13 @@ def manifests(h=None):
 
 
 def stem(w):
-    for suf, n in (("ches", 2), ("shes", 2), ("sses", 2), ("xes", 2), ("ies", 3), ("ing", 3), ("ed", 2), ("s", 1)):
+    """One stem for a word's common forms: phones/phone, saving/saved/save, simulating/simulation."""
+    for suf, n in (("ches", 2), ("shes", 2), ("sses", 2), ("xes", 2), ("ies", 3), ("ions", 4), ("ion", 3),
+                   ("ing", 3), ("ed", 2), ("s", 1)):
         if w.endswith(suf) and len(w) > len(suf) + 2 and not w.endswith("ss"):
-            return w[:-n] + ("y" if suf == "ies" else "")
-    return w
+            w = w[:-n] + ("y" if suf == "ies" else "")
+            break
+    return w[:-1] if w.endswith("e") and len(w) > 3 else w
 
 
 def tokens(s):
@@ -111,8 +114,12 @@ def description(brief):
 
 
 def first_value(line):
+    """The first backticked value on a line, or, written plainly, the words after the colon."""
     m = re.search(r"`([^`]+)`", line)
-    return m.group(1).strip().lower() if m else ""
+    if m:
+        return m.group(1).strip().lower()
+    plain = line.split(":", 1)[1] if ":" in line else ""
+    return re.split(r"[(.;]", plain, 1)[0].strip().lower()
 
 
 def named(brief):
@@ -218,6 +225,10 @@ def qa(path, h=None):
     misses = []
     for c in cases:
         got = [n for n, _, _ in match(c["q"], kits)]
+        wrong = [n for n in c.get("not", []) if n in got]
+        if wrong:
+            misses.append(f"MISS {c['q']!r}: {', '.join(wrong)} must not be proposed; proposed {', '.join(got)}")
+            continue
         if c["expect"]:
             lost = [e for e in c["expect"] if e not in got]
             if lost:
@@ -264,8 +275,14 @@ def main(argv):
             brief = bpath.read_text()
             desc = description(brief)
         names = named(brief) if brief else "choose"
-        print(f"Kits section: {names if isinstance(names, str) else ', '.join(names)}; "
-              f"copied without asking: tier {allowed_tier(brief) if brief else 0} and below")
+        print(f"Read from the brief: Kits section {names if isinstance(names, str) else ', '.join(names)}; "
+              f"Autonomy Kits line {autonomy_line(brief, 'Kits') or '(none: ask)'}; "
+              f"Plan line {autonomy_line(brief, 'Plan') or '(none: read first)'}")
+        print(f"So kits up to tier {allowed_tier(brief) if brief else 0} may be copied without asking.")
+        for label, known in (("Kits", KITS_LINE), ("Plan", ("read first", "approved in advance"))):
+            v = autonomy_line(brief, label) if brief else ""
+            if v and v not in known:
+                print(f"WARNING: Autonomy's {label} line says {v!r}, which is not one of {', '.join(known)}; it counts as the default")
         cands = match(desc, kits)
         if isinstance(names, list):
             cands += [(n, ["named in the brief"], []) for n in names if n in kits and n not in [c[0] for c in cands]]

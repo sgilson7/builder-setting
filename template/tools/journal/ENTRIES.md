@@ -107,6 +107,7 @@ The opening entry's Kits table says which of Builder's kits the build will use, 
 
 - `data-band` is `use`, `ask` or `out`. A kit in *ask* has a chip in the same entry and is not copied until the person answers; the build goes on without it.
 - `data-permit` on a *use* row says what allows it: `tier 0`; `named` (the brief's Kits section names it, tier 2 at most); `autonomy` (Autonomy's Kits or Plan line allows its tier, tier 2 at most); or the question ID whose answer allowed it, recorded with `decisions.py --answers`. A tier 3 kit needs an answered question.
+- A *use* row may take part of a kit. Name what it took in `data-files` (paths in the project, space-separated), and say in the row what it left and why ("not `input.js`: the view turns by buttons"). The check fails when a named file is missing.
 - When the person answers, move the row from *ask* to *use* (or *out*) in an *agreed* entry's note and in the table, never by removing the row.
 - An empty table, with a sentence saying no kit was proposed and none was added, is a complete answer.
 

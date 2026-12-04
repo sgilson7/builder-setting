@@ -50,6 +50,14 @@ expect_failure() {
   fi
 }
 
+plant() {  # plant FILE OLD NEW: a scripted edit that asserts it matched
+  "$PY" - "$1" "$2" "$3" <<'EOF2'
+import sys; p, old, new = sys.argv[1:]; s = open(p).read()
+assert old in s, (p, old)
+open(p, "w").write(s.replace(old, new, 1))
+EOF2
+}
+
 boundary() { cargo test -q -p tool_core --test boundary; }
 browser() { ./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=1 "$PY" tests/browser/check.py; }
 browser_planted() { BUILDER_ENGINES=chromium BUILDER_IDLE=1 "$PY" tests/browser/check.py; }
@@ -455,6 +463,25 @@ open(p, "w").write(s.replace(old, old + '\n            v.remove("wood");'))
 EOF2
 expect_failure "a migration that loses a field" "the field \"wood\" is gone or changed after loading" kits saves
 
+# The 3d kit: camera-relative drawing, the CPU renderer's smaller picture,
+# reduced motion, and a number in the page's renderer (the page scan reads
+# gl3d.js because the kit's check-kits.list copies it into the project).
+fresh; kit_copy
+plant "$WORK/kits/3d/crates/core/src/render3d.rs" "mul(&Mat4::look(V3::ZERO, self.fwd, V3::UP))" "mul(&Mat4::look(self.eye, self.fwd, V3::UP))"
+expect_failure "a camera matrix that carries the translation" "the_camera_matrix_carries_no_translation" kits 3d
+
+fresh; kit_copy
+plant "$WORK/kits/3d/crates/core/src/render3d.rs" "self.dpr_pct * SOFTWARE_SCALE_PCT / 100" "self.dpr_pct * SOFTWARE_SCALE_PCT / SOFTWARE_SCALE_PCT"
+expect_failure "a CPU renderer drawn at full size" "a_software_renderer_draws_half_as_many_pixels_each_way" kits 3d
+
+fresh; kit_copy
+plant "$WORK/kits/3d/crates/core/src/render3d.rs" "if self.reduced_motion {" "if false {"
+expect_failure "camera motion that ignores reduced motion" "reduced_motion_stills_the_camera_shake_and_nothing_else" kits 3d
+
+fresh; kit_copy
+plant "$WORK/kits/3d/web/gl3d.js" "i += layout.draw_values" "i += 4"
+expect_failure "a number written into the 3D renderer" "gl3d.js" kits 3d
+
 # The style pack and the art pipeline live in template/, not the example.
 mkdir -p "$WORK/leak/template/styles/default" "$WORK/leak/template/web"
 cp "$ROOT/template/styles/default/palette.json" "$WORK/leak/template/styles/default/"
@@ -586,13 +613,6 @@ fresh; builder_copy
 sed -i.bak 's/^## Copying a kit$/## Bringing one in/' "$WORK/b/kits/README.md" && rm "$WORK/b/kits/README.md.bak"
 expect_failure "a renamed heading that BuilderQA's answer depended on" "names card kits.readme.copying-a-kit, which does not exist" cards_in_copy --qa "$WORK/b/tests/builderqa.json"
 
-plant() {  # plant FILE OLD NEW: a scripted edit that asserts it matched
-  "$PY" - "$1" "$2" "$3" <<'EOF2'
-import sys; p, old, new = sys.argv[1:]; s = open(p).read()
-assert old in s, (p, old)
-open(p, "w").write(s.replace(old, new, 1))
-EOF2
-}
 
 # D31: kits chosen in the open. Manifests, the index and KitQA in a copy of Builder;
 # the opening entry's Kits table in the example's journal.
@@ -649,6 +669,9 @@ expect_failure "a tier 3 kit used without an answer" "a tier 3 kit, without an a
 fresh; brief_add $'\n## Kits\n\n`none`'
 kits_row '<tr data-kit="canvas" data-band="use" data-permit="tier 0"><td>canvas/</td></tr>'
 expect_failure "a kit used when the brief says none" "says none, and the Kits table uses canvas" journal
+
+fresh; kits_row '<tr data-kit="realtime" data-band="use" data-permit="tier 0" data-files="crates/core/src/ticks.rs"><td>realtime/</td></tr>'
+expect_failure "a use row naming a kit file the project lacks" "taken from the realtime kit, and the project has no crates/core/src/ticks.rs" journal
 
 # Round four (D28-D29): quiet checks, a STATE.md kept current, the deck, the context hooks
 # and the codebase-guide kit; round five: the 300k compaction cap

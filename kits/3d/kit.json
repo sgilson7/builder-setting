@@ -1,0 +1,33 @@
+{
+ "name": "3d",
+ "for": "a world drawn in 3D with WebGL 2: a camera, lit shapes with outlines, see-through shapes, all from the core",
+ "words": [
+  "3d",
+  "three dimensional",
+  "3-d",
+  "first person",
+  "camera",
+  "fly around",
+  "walk around",
+  "orbit",
+  "webgl",
+  "world you can look around",
+  "any angle",
+  "every side",
+  "look around",
+  "spin it around"
+ ],
+ "not": [],
+ "tier": 0,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [],
+ "needs": [
+  "realtime"
+ ],
+ "files": [
+  "crates/core/src/render3d.rs",
+  "web/gl3d.js"
+ ],
+ "card": "kits.3d.when-to-use-it"
+}

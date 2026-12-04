@@ -58,6 +58,18 @@ You need Rust (the template pins its toolchain in `rust-toolchain.toml`, with th
 cargo install wasm-bindgen-cli --version 0.2.127 --locked
 ```
 
+## With a coding agent other than Claude Code
+
+Builder's rules are plain files and its checks are plain scripts, so any agent that reads `AGENTS.md` can use it. `AGENTS.md` holds the same rules as `CLAUDE.md`, rule for rule; `tools/ask.py`, `tools/kits.py`, the journal's tools and every check run with Python, Rust and a shell. Where a prompt in `prompts/` says `CLAUDE.md`, read `AGENTS.md`.
+
+Three things are Claude Code's and do not carry over, so with another agent do them by hand:
+
+- **The context warning and the compaction cap** (`.claude/settings.json`). Rule 21 still applies: rewrite `STATE.md` at each milestone and before a long session ends, and start a fresh session from it. `tools/tokens.py` reads Claude Code's transcripts, so it has no row for another agent; say so in `HANDOFF.md` (rule 23).
+- **The after-compaction hook**, which prints `STATE.md`. Read `STATE.md` first in every new session (rule 24).
+- **The design-journal skill** (`.claude/skills/`). Its steps are rules 13 to 16 and 26 in `AGENTS.md`, and `tools/journal/ENTRIES.md` holds the entry forms.
+
+Answer chips work in any browser: open the journal, tap the answers, and use Copy answers to paste them back to the agent.
+
 ## The problem Builder addresses
 
 A coding agent writes code faster than a person can read it. A finished game from one of these sessions runs to thousands of lines across Rust, JavaScript, shaders and data. The person who asked for it needs a way to trust that the code does what the brief said without reading all of it, and a person who does not write code cannot read it at all.

@@ -41,6 +41,7 @@ about whether an entry is right:
   are in the project has a *use* row; and each *use* row's permission covers the
   kit's tier: tier 0, `named`, `autonomy` (Kits or Plan line), or an answered
   question. Tier 3 needs an answered question.
+  A *use* row's data-files (what was taken, when not the whole kit) must exist.
 
 On CI the journal is usually absent, since it is never pushed; a missing
 journal is then reported and not failed. Everywhere else it fails.
@@ -230,6 +231,10 @@ def kit_problems(root, brief, opening_html, answers):
         if kits.copied(root, k) and band != "use":
             problems.append(f"{', '.join(kits.copied(root, k))} from the {name} kit is in the project, "
                             "and the Kits table has no use row for it")
+        if band == "use":
+            for f in rows[name].get("data-files", "").split():
+                if not (root / f).exists():
+                    problems.append(f"the Kits table says {f} was taken from the {name} kit, and the project has no {f}")
         if band != "use" or k["tier"] == 0:
             continue
         permit = rows[name].get("data-permit", "").strip()

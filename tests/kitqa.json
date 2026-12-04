@@ -1,40 +1,348 @@
-{"written_by": "blind subagent, 2026-12-04", "cases": [
-{"q": "a tic tac toe game my students can play against each other from different chromebooks", "expect": ["online"], "also": []},
-{"q": "can you make a battleship game where me and my cousin play from our own houses? we'd share some kind of code to join", "expect": ["online"], "also": ["canvas"]},
-{"q": "chess but two people on separate computers can play the same match over the internet", "expect": ["online"], "also": ["canvas"]},
-{"q": "a little farming game where your crops are still there when you come back tomorrow", "expect": ["saves"], "also": []},
-{"q": "reading log for my 3rd graders that remembers their progress even if they close the tab, and they can download a backup", "expect": ["saves"], "also": []},
-{"q": "an rpg with like 10 levels, it needs to keep where you left off so you dont have to start over", "expect": ["saves"], "also": []},
-{"q": "draw a picture of the solar system where the planets are spaced by the real distances", "expect": ["canvas"], "also": []},
-{"q": "a connect four board that looks like an actual board with red and yellow circles dropping in", "expect": ["canvas"], "also": []},
-{"q": "I want a bar graph that draws itself from my class's survey numbers", "expect": ["canvas"], "also": []},
-{"q": "asteroids clone where you fly a ship around and shoot rocks", "expect": ["realtime"], "also": ["canvas"]},
-{"q": "a first person maze game where you look around with the mouse", "expect": ["realtime"], "also": ["canvas"]},
-{"q": "flappy bird style game but the bird is our school mascot, it has to feel smooth", "expect": ["realtime"], "also": ["canvas"]},
-{"q": "flashcards that work well on the ipads in my classroom, tap to flip", "expect": ["mobile"], "also": []},
-{"q": "make it so kids can play this on their phones and put it on the home screen like an app", "expect": ["mobile"], "also": []},
-{"q": "a drawing game for tablets where you drag shapes around with your finger", "expect": ["mobile"], "also": ["canvas"]},
-{"q": "a budget planner where I type in my bank stuff but none of it ever leaves my computer", "expect": ["privacy"], "also": []},
-{"q": "mood journal for teens, it has to stay private and not send anything anywhere", "expect": ["privacy"], "also": ["saves"]},
-{"q": "a tool where i paste in student grades to calculate averages, but legally the grades cant be uploaded anywhere", "expect": ["privacy"], "also": []},
-{"q": "my students designed a game using word docs, a powerpoint and a spreadsheet, can you turn their designs into the real thing?", "expect": ["office-intake"], "also": []},
-{"q": "I teach an intro class and each team turns in a pitch deck and a design doc in our shared Microsoft folder, I want a way to start building from those without their names ending up in the code", "expect": ["office-intake"], "also": []},
-{"q": "give my student groups some templates in excel and word to plan their game so I can build it after", "expect": ["office-intake"], "also": []},
-{"q": "help new volunteers understand how our open source app is put together, with real snippets from the code", "expect": ["codebase-guide"], "also": []},
-{"q": "I inherited a messy research codebase, I want a walkthrough of how it works today without changing any of it", "expect": ["codebase-guide"], "also": []},
-{"q": "write up a tour of our lab's old python project and a proposal for how we could restructure it", "expect": ["codebase-guide"], "also": ["flowscene"]},
-{"q": "an animation showing a square turning into a circle for my geometry lesson", "expect": ["manim"], "also": []},
-{"q": "can you do a 3blue1brown style video explaining the derivative step by step", "expect": ["manim"], "also": []},
-{"q": "animated slides for my calc class using Manim, showing riemann sums filling in under a curve", "expect": ["manim"], "also": []},
-{"q": "slides that show step by step what happens when you click login, how the request goes from the browser to the server to the database and back", "expect": ["flowscene"], "also": []},
-{"q": "an animated diagram for my lecture showing a message going between the services in our app, with the code next to each step", "expect": ["flowscene"], "also": []},
-{"q": "explain how a web request travels through our system for my students, like boxes with arrows that light up one at a time", "expect": ["flowscene"], "also": []},
-{"q": "a quiz on the parts of a cell with multiple choice questions", "expect": [], "also": []},
-{"q": "random name picker for calling on students", "expect": [], "also": []},
-{"q": "a choose your own adventure where you have to save the princess from the dragon", "expect": [], "also": []},
-{"q": "a game where you draw a card and do whatever math problem is on it", "expect": [], "also": []},
-{"q": "a checklist for touching base with each parent at conferences", "expect": [], "also": []},
-{"q": "unit converter for cooking, cups to grams and stuff", "expect": [], "also": []},
-{"q": "a word scramble game where you click letters to put them in order, timer optional", "expect": [], "also": []},
-{"q": "hangman with our spelling words, show how many guesses are left", "expect": [], "also": []}
-]}
+{
+ "written_by": "blind subagents, 2026-12-04: 38 cases for the first ten kits; 8 for the 3d kit",
+ "cases": [
+  {
+   "q": "a tic tac toe game my students can play against each other from different chromebooks",
+   "expect": [
+    "online"
+   ],
+   "also": []
+  },
+  {
+   "q": "can you make a battleship game where me and my cousin play from our own houses? we'd share some kind of code to join",
+   "expect": [
+    "online"
+   ],
+   "also": [
+    "canvas"
+   ]
+  },
+  {
+   "q": "chess but two people on separate computers can play the same match over the internet",
+   "expect": [
+    "online"
+   ],
+   "also": [
+    "canvas"
+   ]
+  },
+  {
+   "q": "a little farming game where your crops are still there when you come back tomorrow",
+   "expect": [
+    "saves"
+   ],
+   "also": []
+  },
+  {
+   "q": "reading log for my 3rd graders that remembers their progress even if they close the tab, and they can download a backup",
+   "expect": [
+    "saves"
+   ],
+   "also": []
+  },
+  {
+   "q": "an rpg with like 10 levels, it needs to keep where you left off so you dont have to start over",
+   "expect": [
+    "saves"
+   ],
+   "also": []
+  },
+  {
+   "q": "draw a picture of the solar system where the planets are spaced by the real distances",
+   "expect": [
+    "canvas"
+   ],
+   "also": []
+  },
+  {
+   "q": "a connect four board that looks like an actual board with red and yellow circles dropping in",
+   "expect": [
+    "canvas"
+   ],
+   "also": []
+  },
+  {
+   "q": "I want a bar graph that draws itself from my class's survey numbers",
+   "expect": [
+    "canvas"
+   ],
+   "also": []
+  },
+  {
+   "q": "asteroids clone where you fly a ship around and shoot rocks",
+   "expect": [
+    "realtime"
+   ],
+   "also": [
+    "canvas"
+   ]
+  },
+  {
+   "q": "a first person maze game where you look around with the mouse",
+   "expect": [
+    "realtime"
+   ],
+   "also": [
+    "canvas"
+   ]
+  },
+  {
+   "q": "flappy bird style game but the bird is our school mascot, it has to feel smooth",
+   "expect": [
+    "realtime"
+   ],
+   "also": [
+    "canvas"
+   ]
+  },
+  {
+   "q": "flashcards that work well on the ipads in my classroom, tap to flip",
+   "expect": [
+    "mobile"
+   ],
+   "also": []
+  },
+  {
+   "q": "make it so kids can play this on their phones and put it on the home screen like an app",
+   "expect": [
+    "mobile"
+   ],
+   "also": []
+  },
+  {
+   "q": "a drawing game for tablets where you drag shapes around with your finger",
+   "expect": [
+    "mobile"
+   ],
+   "also": [
+    "canvas"
+   ]
+  },
+  {
+   "q": "a budget planner where I type in my bank stuff but none of it ever leaves my computer",
+   "expect": [
+    "privacy"
+   ],
+   "also": []
+  },
+  {
+   "q": "mood journal for teens, it has to stay private and not send anything anywhere",
+   "expect": [
+    "privacy"
+   ],
+   "also": [
+    "saves"
+   ]
+  },
+  {
+   "q": "a tool where i paste in student grades to calculate averages, but legally the grades cant be uploaded anywhere",
+   "expect": [
+    "privacy"
+   ],
+   "also": []
+  },
+  {
+   "q": "my students designed a game using word docs, a powerpoint and a spreadsheet, can you turn their designs into the real thing?",
+   "expect": [
+    "office-intake"
+   ],
+   "also": []
+  },
+  {
+   "q": "I teach an intro class and each team turns in a pitch deck and a design doc in our shared Microsoft folder, I want a way to start building from those without their names ending up in the code",
+   "expect": [
+    "office-intake"
+   ],
+   "also": []
+  },
+  {
+   "q": "give my student groups some templates in excel and word to plan their game so I can build it after",
+   "expect": [
+    "office-intake"
+   ],
+   "also": []
+  },
+  {
+   "q": "help new volunteers understand how our open source app is put together, with real snippets from the code",
+   "expect": [
+    "codebase-guide"
+   ],
+   "also": []
+  },
+  {
+   "q": "I inherited a messy research codebase, I want a walkthrough of how it works today without changing any of it",
+   "expect": [
+    "codebase-guide"
+   ],
+   "also": []
+  },
+  {
+   "q": "write up a tour of our lab's old python project and a proposal for how we could restructure it",
+   "expect": [
+    "codebase-guide"
+   ],
+   "also": [
+    "flowscene"
+   ]
+  },
+  {
+   "q": "an animation showing a square turning into a circle for my geometry lesson",
+   "expect": [
+    "manim"
+   ],
+   "also": []
+  },
+  {
+   "q": "can you do a 3blue1brown style video explaining the derivative step by step",
+   "expect": [
+    "manim"
+   ],
+   "also": []
+  },
+  {
+   "q": "animated slides for my calc class using Manim, showing riemann sums filling in under a curve",
+   "expect": [
+    "manim"
+   ],
+   "also": []
+  },
+  {
+   "q": "slides that show step by step what happens when you click login, how the request goes from the browser to the server to the database and back",
+   "expect": [
+    "flowscene"
+   ],
+   "also": []
+  },
+  {
+   "q": "an animated diagram for my lecture showing a message going between the services in our app, with the code next to each step",
+   "expect": [
+    "flowscene"
+   ],
+   "also": []
+  },
+  {
+   "q": "explain how a web request travels through our system for my students, like boxes with arrows that light up one at a time",
+   "expect": [
+    "flowscene"
+   ],
+   "also": []
+  },
+  {
+   "q": "a quiz on the parts of a cell with multiple choice questions",
+   "expect": [],
+   "also": []
+  },
+  {
+   "q": "random name picker for calling on students",
+   "expect": [],
+   "also": []
+  },
+  {
+   "q": "a choose your own adventure where you have to save the princess from the dragon",
+   "expect": [],
+   "also": []
+  },
+  {
+   "q": "a game where you draw a card and do whatever math problem is on it",
+   "expect": [],
+   "also": []
+  },
+  {
+   "q": "a checklist for touching base with each parent at conferences",
+   "expect": [],
+   "also": []
+  },
+  {
+   "q": "unit converter for cooking, cups to grams and stuff",
+   "expect": [],
+   "also": []
+  },
+  {
+   "q": "a word scramble game where you click letters to put them in order, timer optional",
+   "expect": [],
+   "also": []
+  },
+  {
+   "q": "hangman with our spelling words, show how many guesses are left",
+   "expect": [],
+   "also": []
+  },
+  {
+   "q": "i want my 6th graders to fly a camera around a solar system with the planets spinning and lit up by the sun",
+   "expect": [
+    "3d"
+   ],
+   "also": [],
+   "not": []
+  },
+  {
+   "q": "can you make a first person maze game where you walk thru 3D hallways and find the exit before time runs out",
+   "expect": [
+    "3d"
+   ],
+   "also": [
+    "realtime"
+   ],
+   "not": []
+  },
+  {
+   "q": "A tool for my geometry class where students can rotate a see-through prism and see the shapes inside it from any angle.",
+   "expect": [
+    "3d"
+   ],
+   "also": [],
+   "not": []
+  },
+  {
+   "q": "make a little low poly island my kid can orbit around on the ipad and drop trees and houses on, and keep it for next time",
+   "expect": [
+    "3d"
+   ],
+   "also": [
+    "mobile",
+    "saves"
+   ],
+   "not": []
+  },
+  {
+   "q": "3d marble rolling game where you tilt the board to get the ball past the holes, like those old wooden ones",
+   "expect": [
+    "3d"
+   ],
+   "also": [
+    "realtime"
+   ],
+   "not": []
+  },
+  {
+   "q": "worksheet generator that draws nets of a cube and a pyramid flat on the page so kids can cut them out and fold them",
+   "expect": [
+    "canvas"
+   ],
+   "also": [],
+   "not": [
+    "3d"
+   ]
+  },
+  {
+   "q": "a calculator where students type in the dimensions of a rectangle and it shows area and perimeter",
+   "expect": [],
+   "also": [],
+   "not": [
+    "3d"
+   ]
+  },
+  {
+   "q": "simple side scrolling platformer where a little square jumps over spikes, like geometry dash",
+   "expect": [
+    "realtime"
+   ],
+   "also": [
+    "canvas"
+   ],
+   "not": [
+    "3d"
+   ]
+  }
+ ]
+}
