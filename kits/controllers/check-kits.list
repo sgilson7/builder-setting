@@ -1,0 +1,7 @@
+# What scripts/check-kits.sh copies into a project beside the kit's core
+# modules: the data files the core's tests read, and the page file, so the
+# page scan reads it as a project that copies the kit would.
+data/controls.json data/controls.json
+data/haptics.json data/haptics.json
+data/controls_sample.json data/controls_sample.json
+web/pad.js web/pad.js

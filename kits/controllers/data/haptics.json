@@ -1,0 +1,6 @@
+{
+ "_about": "Rumbles by name. The core reads rank and ticks (a stronger rumble is never cut short by a weaker one); the page plays duration (ms) and the strong and weak motors' magnitudes (0 to 1) with vibrationActuator.playEffect('dual-rumble'). From Chum May Cry's light, heavy and launcher hits.",
+ "bump": {"rank": 1, "ticks": 4, "duration": 67, "strong": 0.0, "weak": 0.35},
+ "thud": {"rank": 2, "ticks": 7, "duration": 117, "strong": 0.55, "weak": 0.45},
+ "boom": {"rank": 3, "ticks": 14, "duration": 233, "strong": 1.0, "weak": 0.6}
+}

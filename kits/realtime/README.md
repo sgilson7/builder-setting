@@ -56,6 +56,8 @@ pub fn advance(&mut self, now_ms: f64, bits: u32, dx: i32, dy: i32) {
 
 That is a conversion, not a decision, and the shim scan allows it. The core sees integers only.
 
+For game controllers beside the keys and mouse (one set of actions from every device, a dead zone, button names for the device in use, rumble), copy [`kits/controllers/`](../controllers/) as well.
+
 ## Pointer lock and its fallback
 
 `engage()` asks for pointer lock with raw movement (`unadjustedMovement`), then for plain pointer lock if that is refused. Where neither is granted, as in an embedded frame, the fallback takes over: keys still work, and unlocked mouse movement still turns, through `movementX` and `movementY`. Escape always lets go, of a real lock and of the fallback.

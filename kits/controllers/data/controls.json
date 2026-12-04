@@ -1,0 +1,16 @@
+{
+ "_about": "Which key, mouse button or controller button sets which action. The core maps them (crates/core/src/controls.rs); the page only reports what is pressed. Pad numbers are the browser's standard mapping: 0 A or Cross, 1 B or Circle, 2 X or Square, 3 Y or Triangle, 4 and 5 the bumpers, 6 and 7 the triggers, 9 Start or Options, 12 to 15 the d-pad up, down, left, right. Replace the actions with the project's own.",
+ "actions": ["fwd", "back", "left", "right", "jump", "use", "cancel", "pause"],
+ "keys": {"KeyW": "fwd", "KeyS": "back", "KeyA": "left", "KeyD": "right",
+          "ArrowUp": "fwd", "ArrowDown": "back", "ArrowLeft": "left", "ArrowRight": "right",
+          "Space": "jump", "KeyE": "use", "Mouse0": "use", "Escape": "cancel", "KeyP": "pause"},
+ "pad": {"0": "jump", "1": "cancel", "2": "use", "9": "pause",
+         "12": "fwd", "13": "back", "14": "left", "15": "right"},
+ "dead_zone_pct": 18,
+ "stick_look_deg": 3,
+ "glyphs": {
+  "keyboard": {"jump": "Space", "use": "E", "cancel": "Esc", "pause": "P", "move": "W A S D"},
+  "xbox": {"jump": "A", "use": "X", "cancel": "B", "pause": "Menu", "move": "Left stick"},
+  "playstation": {"jump": "Cross", "use": "Square", "cancel": "Circle", "pause": "Options", "move": "Left stick"}
+ }
+}

@@ -12,7 +12,7 @@ A kit never changes a Builder requirement. When a project copies a kit that chan
 
 ## Kit index
 
-One line per kit: its tier and the first of the words a person uses for it. At the start of a project, `python3 tools/kits.py --match` reads the brief's description against every kit's `kit.json` and proposes candidates; the agent reads each one's card and keeps or drops it with a reason, and the opening entry of the journal shows the result (see "Choosing kits at the start" below).
+Which kits exist, one line per kit: its tier and the first of the words a person uses for it. What each kit changes is in the table under "The kits". At the start of a project, `python3 tools/kits.py --match` reads the brief's description against every kit's `kit.json` and proposes candidates; the agent reads each one's card and keeps or drops it with a reason, and the opening entry of the journal shows the result (see "Choosing kits at the start" below).
 
 <!-- KIT INDEX: tools/kits.py --write-index -->
 Tier: 0 light, 1 changes a default, 2 heavy, 3 off-origin or copyleft. Each kit's `kit.json` has all its words.
@@ -20,6 +20,7 @@ Tier: 0 light, 1 changes a default, 2 heavy, 3 off-origin or copyleft. Each kit'
 - `3d/` · 0 · 3d, three dimensional, 3-d, first person, camera, fly around
 - `canvas/` · 0 · draw, drawing, sprite, canvas, pixel, tile
 - `codebase-guide/` · 0 · codebase, repository, repo, existing code, how this code works, explain the code
+- `controllers/` · 0 · controller, gamepad, game pad, joystick, xbox, playstation
 - `flowscene/` · 0 · request, server, service, microservice, data flow, flows through
 - `manim/` · 2 · manim, math animation, animate the math, animated proof, geometry animation, shapes that change
 - `mobile/` · 1 · phone, tablet, ipad, iphone, touch, touchscreen
@@ -60,6 +61,7 @@ The opening entry's Kits table (`tools/journal/ENTRIES.md`) puts every candidate
 | [`manim/`](manim/) | deck and journal animations rendered with Manim, played step by step, with a still for reduced motion; a set of them published as a site with a page per animation | none |
 | [`flowscene/`](flowscene/) | deck animations of how code runs through a system: boxes, marks along the lines between them, and the code at each step, drawn in SVG from a scene file (the template's journal already ships the engine) | none |
 | [`3d/`](3d/) | a world drawn in 3D with WebGL 2: a camera, lit and outlined shapes, see-through shapes, the pixel size and reduced motion decided in the core; needs `realtime/` | none |
+| [`controllers/`](controllers/) | game controllers beside the keyboard and mouse: one set of actions from every device, a stick dead zone, button names for the device in use, menus by pad, ranked rumble; needs `realtime/` | none |
 
 For drawing, choose by how many sides the reader sees. A board, a chart or a side-on game is `canvas/`'s; a place or a solid the reader looks at from more than one side is `3d/`'s, which brings its own WebGL renderer and draws nothing with the canvas kit.
 
@@ -79,4 +81,4 @@ The reference repository runs each kit's core tests inside a copy of the minimal
 
 ## Where the kits come from
 
-The kits collect patterns from games and tools built on Builder or alongside it. Peter (GitHub [ptonkle](https://github.com/ptonkle)), who co-designed Builder, wrote the online transport design, the draw-list renderer and the screenshot path in Mandible and Ape Race. The other sources are the author's own projects: Floodline and Vagrancy (the first transport lessons), Ribbit King, Level Twenty and Raiders of the Lost Mart (online play), Pursuer and Long Time Comin' (realtime input), Slushline (touch screens), Status Trends (privacy), Idle Game and CHUMWORLD (saves), the ToyTalk and SnapClass guides (codebase guides), the author's 3D games, from Long Time Comin' and CHUMWORLD to zoombini pizza and Chum May Cry (the 3D kit, whose WebGL renderer was written fresh because those games' renderers share Peter's skeleton), and Manim Lab, with the SnapClass guide's FlowScene and the MerryQuery deck (Manim animations, and the FlowScene kit, which carries the SnapClass guide's engine at the author's request). Each kit names what it took from which. The code in the kits was written fresh for them.
+The kits collect patterns from games and tools built on Builder or alongside it. Peter (GitHub [ptonkle](https://github.com/ptonkle)), who co-designed Builder, wrote the online transport design, the draw-list renderer and the screenshot path in Mandible and Ape Race. The other sources are the author's own projects: Floodline and Vagrancy (the first transport lessons), Ribbit King, Level Twenty and Raiders of the Lost Mart (online play), Pursuer and Long Time Comin' (realtime input), Slushline (touch screens), Status Trends (privacy), Idle Game and CHUMWORLD (saves), the ToyTalk and SnapClass guides (codebase guides), Chum May Cry (the controllers kit), the author's 3D games, from Long Time Comin' and CHUMWORLD to zoombini pizza and Chum May Cry (the 3D kit, whose WebGL renderer was written fresh because those games' renderers share Peter's skeleton), and Manim Lab, with the SnapClass guide's FlowScene and the MerryQuery deck (Manim animations, and the FlowScene kit, which carries the SnapClass guide's engine at the author's request). Each kit names what it took from which. The code in the kits was written fresh for them.
