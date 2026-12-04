@@ -32,6 +32,9 @@ step "links"
 step "style leak: scripts/check-style-leak.py"
 "$PY" scripts/check-style-leak.py
 
+step "project catalog: scripts/project_catalog.py --check"
+"$PY" scripts/project_catalog.py --check
+
 step "cards: template/tools/ask.py --check, and BuilderQA (tests/builderqa.json)"
 "$PY" template/tools/ask.py --check
 "$PY" template/tools/ask.py --qa tests/builderqa.json

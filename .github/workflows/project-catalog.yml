@@ -1,0 +1,26 @@
+name: Builder project catalog
+on:
+  push:
+    paths:
+      - 'README.md'
+      - 'docs/builder-projects.json'
+      - 'scripts/project_catalog.py'
+      - '.github/workflows/project-catalog.yml'
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'docs/builder-projects.json'
+      - 'scripts/project_catalog.py'
+      - '.github/workflows/project-catalog.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/project_catalog.py --check

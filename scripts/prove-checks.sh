@@ -652,6 +652,26 @@ sed -i.bak 's/^## Copying a kit$/## Bringing one in/' "$WORK/b/kits/README.md" &
 expect_failure "a renamed heading that BuilderQA's answer depended on" "names card kits.readme.copying-a-kit, which does not exist" cards_in_copy --qa "$WORK/b/tests/builderqa.json"
 
 
+# The README's project catalog, generated from docs/builder-projects.json, in a copy of Builder.
+catalog_in_copy() { "$PY" "$WORK/b/scripts/project_catalog.py" --check; }
+catalog_json() {  # catalog_json PYTHON-EXPR-ON-d: edit the registry in the copy
+  "$PY" - "$WORK/b/docs/builder-projects.json" "$1" <<'EOF2'
+import json, sys; p, expr = sys.argv[1:]; d = json.load(open(p)); exec(expr); json.dump(d, open(p, "w"), indent=2)
+EOF2
+}
+
+fresh; builder_copy; catalog_json 'd["projects"][0]["description"] += " and more"'
+expect_failure "a registry edit with no regenerated README" "README catalog is stale" catalog_in_copy
+
+fresh; builder_copy; catalog_json 'd["projects"].append(dict(d["projects"][0]))'
+expect_failure "two catalog entries with one id" "Invalid or duplicate id" catalog_in_copy
+
+fresh; builder_copy; catalog_json 'd["projects"][0].update(status="Private")'
+expect_failure "a private catalog entry that shows its link" "private entry cannot expose a project URL" catalog_in_copy
+
+fresh; builder_copy; catalog_json 'd["projects"][0].update(evidence=["http://example.com/x"])'
+expect_failure "catalog evidence that isn't an https link" "invalid evidence" catalog_in_copy
+
 # D31: kits chosen in the open. Manifests, the index and KitQA in a copy of Builder;
 # the opening entry's Kits table in the example's journal.
 kits_in_copy() { BUILDER_HOME="$WORK/b" "$PY" "$WORK/b/template/tools/kits.py" "$@"; }

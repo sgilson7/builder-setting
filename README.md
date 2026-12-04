@@ -1,32 +1,14 @@
 # Builder
 
-Builder is a setting for making small browser tools and games with a coding agent. Every rule of the tool lives in a Rust library that cannot reach the browser, the clock, the network or the disk. A thin WebAssembly shim moves values between that library and the page, and it makes no decisions. A static page draws what the library returns. Tests read the repository's own source and fail when a rule leaks out of the library, when the shim starts deciding, or when the page starts computing.
+You know what you want a tool to do. You can describe its rules, what someone should see when they use it, and a case you can work out by hand. A coding agent can turn that description into a working tool, but how do you check its work when it writes code faster than you can read it?
 
-The setting was published on 7 October 2026. In the six days after, its author built thirteen projects from it, and Peter (ptonkle), working on his own from the public repository, built two more: Mandible, an ant strategy game, and Ape Race, a vine-swinging racer. Peter now co-designs Builder, and several of the template's conventions come from his games. Most of the thirteen began as a plain-prose description from a friend of the author who does not write code; the author rewrote each description as a Builder brief and started the build.
+Builder is a setting for building browser tools and games with a coding agent. It gives the agent a project template, instructions for where to put its code, and tests that check those instructions as it builds. You describe the tool, read the plan and try the result. The agent builds it and records the decisions it makes along the way.
 
-| Project | Kind | Core tests | First to last commit |
-| --- | --- | --- | --- |
-| Iron Vector | 3D mech game | 209 | 8–9 Oct |
-| Food Truck Circus | 3D trampoline game | 111 | 9–10 Oct |
-| Long Time Comin' | 3D bullet-hell roguelike | 242 | 10–12 Oct |
-| Pursuer | 3D driving game with a destructible city | 112 | 10–11 Oct |
-| Graftwood | 3D auto-battler | 107 | 10–11 Oct |
-| Ribbit King | 3D frog golf | 91 | 10–11 Oct |
-| Lowballer | 2D marketplace game | 41 | 10 Oct |
-| Raiders of the Lost Mart | 4-player co-op shooter, rollback netcode | 110 | 11–12 Oct |
-| Gatecrasher | 3D stealth game | 108 | 12 Oct |
-| Status Trends | CSV dashboard (a tool) | 92 | 12 Oct |
-| Level Twenty | 3v3 auto-battler | 107 | 12–13 Oct |
-| Packet Alley | TCP/IP teaching game | 24 | 12–13 Oct |
-| Surf's Up | 8-player movement game | 55 | 13 Oct |
+![Builder's three layers and their checks](docs/img/architecture.svg)
 
-Core tests are `#[test]` functions under `crates/`, counted from each repository's source on 13 October 2026, including the boundary tests every project inherits. Peter's sources are not public, so his games are not in the table.
+## Build your first tool
 
-![Builder's three layers: core, shim and page, with the check that watches each](docs/img/architecture.svg)
-
-## Start from a description
-
-You do not need to write code to use Builder.
+You don't need to write code to start.
 
 ```bash
 git clone https://github.com/sgilson7/builder-setting.git
@@ -34,175 +16,218 @@ cd builder-setting
 claude          # or another coding agent that reads CLAUDE.md or AGENTS.md
 ```
 
-Then describe the tool in your own words: what it is for, who uses it, what a good result looks like, and what from your own field it has to get right. If you want it published, name the repository and say the agent may publish. The agent does the step the author did by hand for the projects above: it copies the template into a new directory, writes the brief from your words, starts a design journal beside the project and reads Builder and your description back to you there, builds the tool with its tests, and publishes it if you allowed that. Later changes are more plain prose ("the hint should name the element, not the side"). [`prompts/start-from-description.md`](prompts/start-from-description.md) is the procedure the agent follows. The project is a new folder next to the clone; start later sessions inside it, so the agent reads the project's own rules from the beginning.
+Describe what you want to build, who'll use it and what it has to get right. The agent copies the template into a new folder beside Builder, writes a brief from your description and opens a design journal. Read its plan before it builds. When you try the tool, give it a case you've already worked out by hand. You can ask for later changes in the same way you described the tool.
 
-If you keep each project in a folder of your own, start the agent in a new empty folder and paste the opening in [`prompts/start-in-a-folder.md`](prompts/start-in-a-folder.md) instead. It names the agent's role, the earlier projects to borrow from ([`docs/house-styles.md`](docs/house-styles.md)), a journal to model, and what the agent may do without asking, and the agent clones Builder beside the project.
+If you want the agent to publish it, name the repository and give it permission. Start later sessions in the new project's folder so the agent reads that project's instructions.
 
-What you still own: the content and whether it is right in your field, whether the tool does what you meant, and the decision to make it public. Use the tool on one case you have worked out by hand before you share it.
+- [Start from a description](prompts/start-from-description.md) is the procedure the agent follows.
+- [Start in a folder](prompts/start-in-a-folder.md) is the opening prompt if you already have an empty project folder. It points the agent to [earlier projects](docs/house-styles.md) it can learn from.
 
-## Start from the template
+### Start from the template
+
+You can also set up the project yourself.
 
 ```bash
 git clone https://github.com/sgilson7/builder-setting.git
 cp -R builder-setting/template my-tool
 cd my-tool && git init
 ./scripts/setup.sh     # once: Playwright and three browser engines
-./scripts/check.sh     # the blank template passes before you change anything
+./scripts/check.sh     # check the template before changing it
 ```
 
-Write `BRIEF.md`, then point your coding agent at the directory. It reads `CLAUDE.md` or `AGENTS.md` first, and those send it to `BRIEF.md`, `BUILDER-SPEC.md` and `GLOSSARY.md`.
+Write `BRIEF.md` and start your coding agent in the folder. `CLAUDE.md` and `AGENTS.md` direct it to the brief, `BUILDER-SPEC.md` and `GLOSSARY.md`.
 
-You need Rust (the template pins its toolchain in `rust-toolchain.toml`, with the `wasm32-unknown-unknown` target), `wasm-bindgen-cli` 0.2.127 and Python 3. The art pipeline also needs `pdflatex` and Poppler's `pdftocairo`; the everyday check does not.
+You'll need Python 3, Rust with the `wasm32-unknown-unknown` target (pinned by `rust-toolchain.toml`), and the matching `wasm-bindgen-cli`. For the current template:
 
 ```bash
 cargo install wasm-bindgen-cli --version 0.2.127 --locked
 ```
 
-## With a coding agent other than Claude Code
+The art tools also need `pdflatex` and Poppler's `pdftocairo`.
 
-Builder's rules are plain files and its checks are plain scripts, so any agent that reads `AGENTS.md` can use it. `AGENTS.md` holds the same rules as `CLAUDE.md`, rule for rule; `tools/ask.py`, `tools/kits.py`, the journal's tools and every check run with Python, Rust and a shell. Where a prompt in `prompts/` says `CLAUDE.md`, read `AGENTS.md`.
+### Use another coding agent
 
-Three things are Claude Code's and do not carry over, so with another agent do them by hand:
+Any agent that follows `AGENTS.md` can use the setting. The instructions and checks are ordinary files and scripts. When a prompt names `CLAUDE.md`, use `AGENTS.md` instead.
 
-- **The context warning and the compaction cap** (`.claude/settings.json`). Rule 21 still applies: rewrite `STATE.md` at each milestone and before a long session ends, and start a fresh session from it. `tools/tokens.py` reads Claude Code's transcripts, so it has no row for another agent; say so in `HANDOFF.md` (rule 23).
-- **The after-compaction hook**, which prints `STATE.md`. Read `STATE.md` first in every new session (rule 24).
-- **The design-journal skill** (`.claude/skills/`). Its steps are rules 13 to 16 and 26 in `AGENTS.md`, and `tools/journal/ENTRIES.md` holds the entry forms.
+Outside Claude Code, you'll need to handle three parts of its workflow yourself. Rewrite `STATE.md` at each milestone and before ending a long session (rule 21), then read it first in the next session (rule 24). Record in `HANDOFF.md` that Claude Code's transcript-based token measurements aren't available (rule 23). Follow the journal instructions in rules 13–16 and 26 and the forms in `tools/journal/ENTRIES.md`. You can copy answers from the journal back into any agent.
 
-Answer chips work in any browser: open the journal, tap the answers, and use Copy answers to paste them back to the agent.
+## How Builder constrains the agent
 
-## The problem Builder addresses
+Suppose you're making a game where you can buy and sell a barrel. If the code that draws its price calculates that price again, you can end up with two prices for the same barrel. This happened in one of the seven tools that preceded Builder, because the WebAssembly shim had grown into a second place for rules to live.
 
-A coding agent writes code faster than a person can read it. A finished game from one of these sessions runs to thousands of lines across Rust, JavaScript, shaders and data. The person who asked for it needs a way to trust that the code does what the brief said without reading all of it, and a person who does not write code cannot read it at all.
+Builder gives each part of the program a job. The Rust core works out what happens, the shim passes values between the core and the browser, and the page draws what comes back. The tests check that the code stays in those places.
 
-Builder decides in advance where each kind of code may live, and checks that decision with tests the agent runs on every change. The person reads the brief, the plan, the notebook and the tool itself. The tests read the rest.
+### The core holds the rules
 
-## One rulebook, tested without a browser
+Scoring, collisions, turns, allowed actions and error messages live in a Rust library. The library has no input or output, so you can test its rules with `cargo test` without opening the browser. When a test fails, the agent gets the input, the assertion and its location in the code. It can rerun the suite after changing a rule.
 
-The core crate holds every rule and state transition: scoring, physics, turn order, what a button is allowed to do, what an error says. It performs no input or output, so `cargo test` reaches every rule in a few seconds without starting a browser.
+The reference core uses deterministic computation. Time arrives as ticks, randomness as a seed. Floats, hash maps, clocks and random sources are prohibited in the core's source. This is useful for testing, and it also means that replays and rollback multiplayer can work from the same inputs. The 3D games use Q16.16 fixed-point physics so peers can reproduce a collision.
 
-That speed changes how the agent works. An agent finds most of its own mistakes by running something and reading the failure. A failing Rust assertion names the function, the input and the expected value. A failing browser test names a selector and a timeout, and the agent then has to guess which of several layers went wrong. When the rule lives in the core, the agent can rerun the whole suite after every edit, and it does.
+Actions enter through `act(name, value)`, for example `screen.show`. The core also returns the error text and the view model, `ui`, that describes the screen.
 
-The core is deterministic by default. Floats, hash maps, clocks and randomness are banned from its source; randomness comes in as a seed and time as a tick count. The same inputs give the same outputs on every machine. The games rely on this for more than stable tests: replays and ghosts store a start state and inputs, lockstep and rollback multiplayer need every peer to compute the same state, and 3D physics runs in fixed-point arithmetic (Q16.16), so a collision resolves the same way in Chrome on one laptop and Safari on another.
+### The shim passes values
 
-An error carries the message the page will show, so the wording of a rule's failure sits beside the rule and a test can pin both. Settings, screens and flags enter the core through one function, `act(name, value)`, with dotted names such as `screen.show`. The core's dispatch is one `match` the suite can test, and a new option needs no new shim function.
+Each export in the `wasm-bindgen` crate converts its input, calls the core once and converts the output. A boundary test rejects `if`, `else`, `match`, `for`, `while`, `loop` and `?` in the shim. If the agent needs to change a rule, it has to put the change in the core where the tests can reach it.
 
-## The shim decides nothing
+### The page draws the result
 
-The shim is the `wasm-bindgen` crate that exposes the core to JavaScript. Each exported function converts its arguments, makes one call into the core, and converts the result back. A boundary test fails if `if`, `else`, `match`, `for`, `while`, `loop` or the `?` operator appears in its source.
+The page uses HTML, CSS and JavaScript. It reads strings from `data/` and uses the core's view model to build the screen. For canvas and WebGL, the core can return a list of drawing instructions through the [canvas kit](kits/canvas/). Peter's games were the basis for both approaches.
 
-The rule comes from a failure. One of the seven tools that preceded Builder grew a shim of several thousand lines, and during play a barrel showed one price and sold at another, because the shim performed its own lookup. The shim is the nearest place to the page, so an agent under pressure to make a feature work tends to put the fix there. The test removes that option, and the fix goes into the core where the suite can see it.
+The reference page's JavaScript is restricted to the rendering and binding work. Its checks reject arithmetic, numeric literals other than 0 and 1, numeric parsing, networking APIs, automatic navigation and automation-specific behavior. Shaders in `data/shaders/` receive their tuning values from the core and follow the same numeric-literal rule. The page needs no framework, bundler or package manager.
 
-## The page draws
+Read [Architecture](docs/architecture.md) and the [full specification](BUILDER-SPEC.md) for the rules and their scope.
 
-The page is HTML, CSS and JavaScript with no framework, bundler or package manager. It loads the module, fetches its text from `data/`, passes values to the shim and draws what comes back.
+## How you check the build
 
-Page JavaScript may not hold a numeric literal other than 0 and 1, may not call `Math`, `parseInt`, `Number` or `toFixed`, may not navigate away on its own, and may not behave differently under automation. A number in the page is usually a copy of a rule. Agents copy logic into the interface to make a display come out right, and then the two copies drift apart.
-
-The template meets that rule the way Peter's games do. The core returns a view model, `ui`, naming the screen and its panels and actions, and the page builds the DOM from it without knowing what any panel means. For a canvas or WebGL page, the core returns a draw list of integers and the page replays it with op codes, colours, shapes and scales the core sent once ([`kits/canvas/`](kits/canvas/)). Sounds and icons can arrive from the core as bytes. A page built this way has no number to hold and no screen to know about, so the scan has little to catch. Shaders live in `data/shaders/`, hold no number other than 0 and 1, and take the values a rule depends on as uniforms from the core.
-
-## Words: a glossary and a tone file
-
-Every reader-visible string lives in `data/`. `GLOSSARY.md` defines every term the tool uses in one or two plain sentences: each unit, resource, mode, score and status. It is the source of truth for what a word means, and strings, tests, the plan and the README use each term in its sense. Each entry may carry a `Not:` line of words that must never be used for it, and a number a rule decides is written as a `{placeholder}` the core fills, so the glossary cannot disagree with the rules. The page shows a definition when a reader hovers the term.
-
-The glossary comes from Peter's Mandible, where hovering any term shows its definition. The `Not:` line comes from Slushline, whose copy test caught the agent's own settings strings using "nozzle" and "tap" for a spout.
-
-`TONE.md` holds the rules every string follows and a list of stock phrases a test rejects. The core parses the glossary, and `crates/core/tests/copy.rs` fails when a string uses a ruled-out word, when a definition types a rule's number, or when a string, definition or README line uses a listed phrase.
-
-## Tests as constraints on the model
-
-The instruction files (`CLAUDE.md`, `AGENTS.md`) tell the agent where code belongs. Instructions alone do not hold over a long session. A model's attention to an instruction weakens as the context fills, a context summary can drop it, and under pressure to finish a model can reason its way to an exception. A failing test does not weaken. The only way past it is to edit the test, and that edit is visible in the diff and forbidden by the instruction files.
-
-Builder pairs each architectural instruction with a test. The instruction says why the rule exists; the test makes it hold. The boundary tests in `crates/core/tests/boundary.rs` check that:
-
-- the core's source names no input or output API and no float, hash map, clock or random source;
-- the core depends only on crates in an allowlist;
-- the shim contains no branch, loop or `?`;
-- page JavaScript, at any depth under `web/`, contains no arithmetic, number parsing, network API, code from strings, navigation or automation check;
-- shaders hold no tuning numbers;
-- no file under `web/` names another origin;
-- every HTML page carries a Content-Security-Policy.
-
-Beside them, `copy.rs` checks the words, `no_storage.rs` checks that the page keeps nothing between visits unless the brief allows it, and `scripts/check-style-leak.py` keeps the default style pack inside `template/styles/`.
-
-These tests read source text, not meaning. A rule hidden in the page as a string comparison or a lookup table can pass them. They set a floor, and the person's reading of the plan and their use of the tool cover what the scans cannot see.
-
-When a requirement seems to block necessary work, the agent stops and writes a row in `SECOND-ORDER.md` naming the requirement, what the feature needs and the options it can see. The moment where an agent would otherwise loosen a rule quietly becomes a decision the person makes.
-
-## A check is trusted after it has been seen to fail
-
-`scripts/prove-checks.sh` copies the minimal example, plants one defect at a time, and requires the check meant to catch it to fail with a message that names the defect. It plants 98, among them a float, a `println!` and a hash map in the core, a branch in the shim, a copy of a rule in a nested page file, a tuning number in a shader, a page that navigates or checks for automation, browser storage, a word the glossary rules out, a stock phrase, a vendored file that does not match its checksum, an empty list of breaks, a default-style colour in the template's CSS, a question with no default, a stale Live now page, two views loading different engines, rollback that never restores the world, a save migration that loses a field, a journal citing a card that does not exist, an overlong or stale `STATE.md`, a renamed heading that BuilderQA or WorkQA depended on, a request recorded after `STATE.md` was last rewritten, a stale deck, an excerpt whose function moved, and an analyser that misses a `STATE.md` written through a heredoc. A run with nothing planted fails too.
-
-Writing that script found a gap. With the CSP in place, the browser blocks a forbidden fetch before it becomes a request, so a check that listened only for requests saw nothing. The browser check now records CSP violations as their own failure.
-
-Inside a project, `scripts/break_tests.py` does the same for behaviour: each row of `tests/breaks.json` breaks one rule, runs its test, requires a failure and restores the file. It fails when a break's text has moved (the break has rotted) and when the list is empty. Long Time Comin' ran 132 such breaks and found tests that passed while broken "because a second line kept the behaviour". Mutation testing (`scripts/mutants.sh`) makes small changes across the core; its share caught measures how much current behaviour the tests pin down, and it is not a bug rate.
-
-## Why Rust and WebAssembly
-
-- **The compiler is the first check.** Types, exhaustive `match` and the borrow checker reject a class of mistakes before any test runs, and the compiler's messages say what to change. Agents appear to iterate well against these messages, though Builder has not measured that against another language.
-- **The tested code is the shipped code.** The core compiles natively for `cargo test` and to WebAssembly for the page. There is no second implementation of the rules for the browser.
-- **The module's imports are an inventory.** A WebAssembly module reaches the page only through what it imports. `scripts/wasm_imports.py` lists the imports, follows each into the generated glue, and fails if one names a network API.
-- **Speed.** The 3D games run physics, collision and camera maths in the core at 60 ticks a second.
-- **Fewer moving parts.** There is no npm, bundler or framework on the page side, the core's dependencies are on an allowlist, and the toolchain is pinned. An agent has less to install, upgrade or break.
-
-## Why a static page
-
-The finished tool is a folder of static files. It deploys to GitHub Pages and runs with nothing behind it. A person's data stays in their browser tab, which matters for the teaching tools the setting was first built for: a teacher can open a gradebook export and nothing is uploaded.
-
-The default build makes no request to another origin while it loads and idles. The CSP enforces that in the browser, and `tests/browser/check.py` watches every request, WebSocket, popup and worker in Chromium, Firefox and WebKit, with a phone profile on request. After the person publishes, the same check runs against the live address. The build stamps a content hash on every internal URL, because GitHub Pages caches files for ten minutes and a returning reader would otherwise keep the old module.
-
-Online play is the main departure, and Builder handles it as a declared one. A project that wants it says so in its brief, vendors the networking library with a SHA-256 checksum, lists each relay by address in one config file that a test matches against the CSP, and loads the transport only when a player hosts or joins, so the load-and-idle path stays clean. [`kits/online/`](kits/online/) holds the pattern, from Peter's transport design and four of the author's online games.
-
-## The procedure
-
-| Stage | Who | File |
-| --- | --- | --- |
-| 0 Opening entry | agent, then person | the design journal |
-| 1 Brief | person, or the agent from the person's description | `BRIEF.md`, `GLOSSARY.md` |
-| 2 Plan | agent | `PLAN.md` |
-| 3 Read the plan | person, unless approved in advance | `PLAN.md` |
-| 4 Measure | agent | `MEASUREMENTS.md` |
-| 5 Build with tests | agent | code, tests, `tests/breaks.json` |
-| 6 Second-order notebook | agent | `SECOND-ORDER.md` |
-| 7 Use and triage | person | `TRIAGE.md`, numbered rows in the person's words |
-| 8 Publish and check | person, or the agent if the brief grants it | `scripts/publish.sh`, then the browser check against the live address |
-| 9 Handoff | agent | `HANDOFF.md` |
-
-The person describes the tool, uses it and decides whether it is published. The agent writes everything in between and records its assumptions and divergences in `SECOND-ORDER.md` as it works, which is how the person sees what the agent decided alone ([why](docs/procedure.md#the-second-order-notebook)). Each later request becomes a numbered `TRIAGE.md` row, and the commit that answers it cites the number. [`docs/procedure.md`](docs/procedure.md) describes each stage.
-
-## The design journal
-
-Every project keeps a design journal unless its brief says `none`: an HTML page of dated entries beside the project, never pushed, where the person reads the build and answers its questions with one tap each. It opens, before the plan, with the agent reading Builder and the brief back to the person as numbered rules, each with what holds it, plus the question prefix, the stop points and its questions. The person corrects that reading before anything is built on it, and the answers move the lasting rules into `CLAUDE.md` and tests. Questions are answer chips drawn from the journal's `decisions.json`, each with the default the agent builds on; on claude.ai the answers save to the page and the agent reads them there. After that, each decision put to the person, each visible change (with pictures of the running build), each divergence from the plan, each comparison of a mockup with the build and each deploy gets an entry that cites the notebook and triage rows it reports, and a Live now page always says what is deployed. `scripts/journal_check.py` checks the journal's form and its links to those rows. The form comes from Peter's Ape Race and the games built after it; [`docs/journal.md`](docs/journal.md) describes it.
-
-An agent reads Builder through its cards rather than its files. `tools/ask.py` cuts the documents and the code into cards (a section, a spec row, a `CLAUDE.md` rule, a function or test) and returns the few that answer a question; `--start` gives the opening entry what it needs in about 2.5k tokens, where reading the documents took 13–20k and carried them on every later call. `STATE.md` keeps what a session learned in two pages, earlier projects are read through one-page digests, and `tools/tokens.py` measures what a session re-reads. Every rule and check stays as it was; [`docs/context.md`](docs/context.md) says how, and why.
-
-## What a pass does not show
-
-A pass describes what happened on the paths the checks drove. A feature the browser interactions never start is a feature the check never saw. The boundary scans read text. The core suite shows that the rules hold on the cases the tests state, and whether those are the intended cases is the brief's question and the person's. The checks narrow what a person has to read; they do not replace the reading, and for a person outside software, using the tool on a case they have worked out by hand is the reading.
-
-## Art
-
-When a tool needs 2D art, `template/tools/art/` writes it as TikZ and renders it to PNG; nothing in the pipeline holds a colour of its own. A brief may name a style or supply a style pack. When it names none, the pipeline uses the default pack in `template/styles/default/`. That pack is a fallback and stays where it is: a check fails if its colours or its name appear anywhere else in Builder. [`docs/art.md`](docs/art.md) describes both.
-
-## Kits
-
-Optional parts a project copies on purpose, each stating which reference default it changes: [`kits/online/`](kits/online/) (peer-to-peer play), [`kits/canvas/`](kits/canvas/) (a draw-list renderer and screenshots the game takes of itself), [`kits/realtime/`](kits/realtime/) (pointer lock, input between ticks, probes, frame rate), [`kits/mobile/`](kits/mobile/) and [`kits/privacy/`](kits/privacy/). See [`kits/README.md`](kits/README.md).
-
-## The contract and the check
-
-The full contract is [`BUILDER-SPEC.md`](BUILDER-SPEC.md). It separates **Builder requirements** (R1–R9), which define Builder, from **reference defaults** (D1–D18), which this repository chose so that a copy works at once, and from **project decisions**, which stay with the person. A project that changes a default records the change in the spec's table.
+Instructions can get lost as an agent's context fills. A failing test still fails. Builder pairs architectural rules with checks that run as the agent works. The agent isn't allowed to loosen a check to finish a feature. If a rule gets in the way, it records the conflict and the options in `SECOND-ORDER.md` for you to decide.
 
 ```bash
 ./scripts/check.sh
 ```
 
-In a project, that runs format and lint, the core, boundary, copy and storage tests, the release build with cache-busting and checksum verification, the WebAssembly import audit, the art pipeline's checks, the notebook and journal checks, and the browser check. In this repository it also checks that the template and example agree, that links resolve, that the style pack stays put, that every break in the template and example is caught, and that every planted defect is caught. [`docs/checks.md`](docs/checks.md) says what each establishes and what still needs a person.
+In a project, the command runs formatting and lint, core and boundary tests, copy and storage checks, the release build, checksum and cache-busting checks, the WebAssembly import audit, art and journal checks, and browser checks. Builder's own repository also checks the template against its example, links, style-pack placement and whether its planted defects are caught.
 
-## Examples and prompts
+The boundary checks read the source for prohibited APIs, core dependencies, shim decisions, rules in page files, shader numbers, off-origin references and missing Content-Security-Policy declarations. The import audit follows the compiled module's imports through the generated JavaScript glue to check for network APIs.
 
-- [`examples/minimal/`](examples/minimal/) is a bounded counter: one rule in the core, its tests, a glossary, the shim, a page, a browser interaction and the full check.
-- [`examples/manim-calc-journal/`](examples/manim-calc-journal/) is the design journal a Builder agent kept while it built [Manim Calc](https://sgilson7.github.io/builder-setting/) from a one-line description: its opening entry, its questions, a plan with an animation, and the build with screenshots. [Read it in a browser](https://sgilson7.github.io/builder-setting/journal/).
-- [`prompts/`](prompts/) holds the prompts for starting from a description or a brief, reviewing a plan and auditing the boundary, and a template for writing a prompt set.
-- [`prompts/sets/C-feedback-drafts.md`](prompts/sets/C-feedback-drafts.md) is a prompt set from a teacher's request; a fresh agent session built [Feedback Drafts](https://github.com/sgilson7/feedback-drafts) from it.
+### Does a test catch the bug?
+
+`scripts/prove-checks.sh` introduces defects in the minimal example and requires the corresponding check to fail for the right reason. The documented suite plants 177 defects. Writing the script exposed a gap in browser auditing. A CSP can block a fetch before a request is made, so the browser check now records CSP violations too.
+
+Within a project, `scripts/break_tests.py` plants the defects described in `tests/breaks.json`, runs the relevant tests and restores the code. It fails if the list is empty or the code it was meant to break has moved. Long Time Comin' ran 132 such breaks and found tests that still passed when a second line preserved the behavior. `scripts/mutants.sh` samples changes across the core to measure which changes the tests detect. The share caught measures test sensitivity to those changes. It doesn't measure the rate of bugs.
+
+A pass covers the cases and browser paths the checks ran. A rule can still be hidden in a page in a form a source scan misses, and a test can encode the wrong expected value. You need to check that the plan matches your description and try the tool on a case you know the answer to.
+
+[Checks and their limits](docs/checks.md) explains what each check establishes.
+
+## What happens to the user's data?
+
+The default project builds to static files you can host on GitHub Pages. You can open a gradebook export and work with it in your browser without sending it to a server. The default CSP and browser audit check the load-and-idle path for off-origin traffic. The audit runs in Chromium, Firefox and WebKit, can use a phone profile, and can be run again on the deployed page. Internal URLs carry content hashes so a cached module doesn't survive a new release.
+
+Some projects need networking. If you're making a multiplayer game, declare that in the brief. The [online kit](kits/online/) vendors its transport with a SHA-256 checksum, lists the permitted relays in a config matched against the CSP, and starts the transport when you host or join. For other departures from the default, read [Adopting Builder](docs/adoption.md) and record the decision in the project specification.
+
+## The build procedure
+
+The agent starts a design journal before it writes the plan. You read its understanding of the rules, answer its questions and correct anything it got wrong. The decisions that need to hold throughout the project go into its instructions and tests.
+
+| Stage | Who | File or output |
+| --- | --- | --- |
+| 0. Opening entry | Agent, then you | Design journal |
+| 1. Brief | You, or agent from your description | `BRIEF.md`, `GLOSSARY.md` |
+| 2. Plan | Agent | `PLAN.md` |
+| 3. Read the plan | You, unless approved in advance | `PLAN.md` |
+| 4. Measure | Agent | `MEASUREMENTS.md` |
+| 5. Build with tests | Agent | Code, tests, `tests/breaks.json` |
+| 6. Second-order notebook | Agent | `SECOND-ORDER.md` |
+| 7. Use and triage | You | `TRIAGE.md` |
+| 8. Publish and check | You, or agent with permission | `scripts/publish.sh`, live browser check |
+| 9. Handoff | Agent | `HANDOFF.md` |
+
+The journal stays beside the project and is never pushed by default. You can opt out in the brief. Each decision, visible change, divergence, mockup comparison and deploy gets an entry linked to the notebook and triage rows. The Live now page records what's deployed. `scripts/journal_check.py` checks those links and the journal's structure. Later requests get numbered triage rows, and the commits cite them.
+
+[Procedure](docs/procedure.md) · [Design journal](docs/journal.md)
+
+### Keep the agent's context small
+
+`tools/ask.py` retrieves the relevant rules, spec rows, functions and tests as cards. `--start` supplies the opening entry in about 2.5k tokens. Reading the documents previously took 13–20k. `STATE.md` holds what the session learned in two pages, project digests summarize earlier work and `tools/tokens.py` measures rereading in Claude Code. [Context](docs/context.md) describes the method.
+
+### Use the same words throughout the tool
+
+Put the visible strings in `data/`. Define each term in `GLOSSARY.md`, including the words that shouldn't be used for it on a `Not:` line. Use `{placeholder}` for a quantity the core calculates. The page can show the definition when you hover the term, an idea from Peter's Mandible. The `Not:` convention came from Slushline, where the agent called a spout a nozzle and a tap.
+
+`TONE.md` holds the writing rules. `crates/core/tests/copy.rs` checks strings, definitions and README text for forbidden wording and checks that glossary numbers come from the rules. See [Glossary and tone](docs/glossary.md).
+
+## Why this setup?
+
+The compiler catches mistakes before the agent runs a test. The same Rust code is tested natively and compiled to WebAssembly for the page. The module's imports can be audited, and the 3D games run physics, collision and camera math in the core at 60 ticks a second. With a pinned toolchain and an allowlist of dependencies, there's less for an agent to install and maintain. Agents appear to work well with Rust's compiler messages, though we haven't compared this with another language.
+
+[BUILDER-SPEC.md](BUILDER-SPEC.md) distinguishes requirements R1–R9, reference defaults D1–D31 and decisions that belong to the project. If you need to change a default, record it in the specification's table.
+
+## Kits and examples
+
+Copy a kit when your project needs it. Each kit names the defaults it changes.
+
+| Kit | What it's for |
+| --- | --- |
+| [Canvas](kits/canvas/) | Draw lists and in-game screenshots |
+| [Online](kits/online/) | Peer-to-peer multiplayer |
+| [Realtime](kits/realtime/) | Pointer lock, input between ticks and frame-rate probes |
+| [Mobile](kits/mobile/) | Mobile interaction |
+| [Privacy](kits/privacy/) | Working with files in the browser |
+
+For 2D art, `template/tools/art/` renders TikZ to PNG using a project's style pack. If you don't supply one, the pipeline uses `template/styles/default/`. A check keeps the fallback pack's name and colors in that directory. [Art](docs/art.md) explains the pipeline.
+
+- [Minimal example](examples/minimal/) is a bounded counter with a core, shim, page and complete check.
+- [Manim Calc's journal](examples/manim-calc-journal/) shows a build from a one-line description. [Open the journal](https://sgilson7.github.io/builder-setting/journal/).
+- [Feedback Drafts prompt set](prompts/sets/C-feedback-drafts.md) shows how a teacher's description became a tool in a fresh agent session.
+- [All prompts](prompts/) and [kit documentation](kits/README.md).
+
+## Projects built with Builder
+
+Builder was published on 7 October 2026. In the first six days I built thirteen projects, most from descriptions a friend who doesn't write code gave me. Peter (ptonkle) built Mandible and Ape Race independently from the public repository and went on to co-design Builder.
+
+This catalog tracks the games, teaching tools, research tools and other projects we know have used Builder, including projects from other developers. A project can be a prototype, private or retired. Its presence in the table doesn't mean we've run the current Builder checks on it. Entries marked for confirmation still need their relationship to Builder checked.
+
+<!-- BEGIN BUILDER PROJECT CATALOG -->
+| Project | Kind | What it does | Built by | Builder use | Status |
+| --- | --- | --- | --- | --- | --- |
+| [BT Lab](https://sgilson7.github.io/vagrancy/bt-lab.html) | Classroom tool | Trace behavior tree execution | Sam Gilson | To confirm | Public |
+| [Circus Math Lab](https://sgilson7.github.io/food-truck-circus/lab.html) | Classroom tool | Explore math through games | Sam Gilson | Documented | Public |
+| [CIS 110 Game Lab](https://sgilson7.github.io/cis110-game-lab/) | Classroom tool | Assignment page for a game design project | Sam Gilson | Documented | Public |
+| [Feedback Drafts](https://github.com/sgilson7/feedback-drafts) | Classroom tool | Draft rubric-based feedback | Sam Gilson | Documented | Public |
+| [Formula Builder](https://sgilson7.github.io/formula-builder/) | Classroom tool | Make interactive formulas | Sam Gilson | Documented | Public |
+| [Packet Alley](https://sgilson7.github.io/packet-alley/) | Classroom tool | Teach TCP/IP through interaction | Sam Gilson | Documented | Public |
+| [Practice Results](https://sgilson7.github.io/practice-results/) | Classroom tool | Aggregate practice results by topic | Sam Gilson | Documented | Public |
+| [Research Discovery Lab](https://sgilson7.github.io/research-discovery-lab/) | Classroom tool | Set up research discovery tools | Sam Gilson | To confirm | Public |
+| [Warm-ups and Exit Tickets](https://sgilson7.github.io/warmups-exit-tickets/) | Classroom tool | Build questions from a bank | Sam Gilson | Documented | Public |
+| [Status Trends](https://sgilson7.github.io/status-trends/) | Data tool | Compare status counts over time | Sam Gilson | Documented | Public |
+| [PDF Signature Adder](https://sgilson7.github.io/pdf-signature-adder/) | Document tool | Sign PDFs in the browser | Sam Gilson | Documented | Public |
+| [Ape Race](https://ptonkle.github.io/ape-race/) | Game | Vine-swinging racer | Peter (ptonkle) | Documented | Public |
+| [Backbeat Pizza](https://sgilson7.github.io/backbeat-pizza/) | Game | Pizza-order deduction | Sam Gilson | Documented | Public |
+| [Choomstar](https://sgilson7.github.io/projects/choomstar/) | Game | Movement shooter missions | Sam Gilson | Documented | Public |
+| [CHUM MAY CRY](https://sgilson7.github.io/chum-and-slash/) | Game | Third-person action game | Sam Gilson | Documented | Public |
+| [Chum Scare](https://sgilson7.github.io/chum-scare/) | Game | First-person horror game | Sam Gilson | Documented | Public |
+| [Chumontillado](https://sgilson7.github.io/projects/chumontillado/) | Game | Multiplayer movement shooter | Sam Gilson | Documented | Public |
+| [CHUMWORLD](https://sgilson7.github.io/projects/chumworld/) | Game | Open-world sword fighting | Sam Gilson | Documented | Public |
+| [Chumworld Arena](https://sgilson7.github.io/projects/chumworld-arena/) | Game | First-person sword duels | Sam Gilson | Documented | Public |
+| [Countless Days](https://sgilson7.github.io/projects/countless-days/) | Game | Rhythm game | Sam Gilson | Documented | Public |
+| [Crabble](https://ptonkle.github.io/crabble/) | Game | Game with headless AI playtests | Peter (ptonkle) | Documented | Public |
+| [Cube Circles](https://sgilson7.github.io/cube-circles/) | Game | Simulated economy | Sam Gilson | Documented | Public |
+| [Espiochum](https://sgilson7.github.io/espiochum/) | Game | Third-person stealth game | Sam Gilson | Documented | Public |
+| [Extremely Lifelike Fishing](https://sgilson7.github.io/el-fishing/) | Game | Kayak and fishing simulation | Sam Gilson | Documented | Public |
+| [Fleeced](https://ptonkle.github.io/fleeced/) | Game | Sheepdogs and hidden wolves | Peter (ptonkle) | Documented | Public |
+| [Floodline](https://sgilson7.github.io/floodline/) | Game | Medieval city building | Sam Gilson | Documented | Prototype |
+| [Food Truck Circus](https://sgilson7.github.io/food-truck-circus/) | Game | Trampoline game | Sam Gilson | Documented | Public |
+| [Galactic Survivors](https://sgilson7.github.io/galactic-survivors/) | Game | Survival and ability builds | Sam Gilson | Documented | Public |
+| [Gatecrasher](https://sgilson7.github.io/gatecrasher/) | Game | 3D stealth game | Sam Gilson | Documented | Public |
+| [Gear Master](https://sgilson7.github.io/gear-master/) | Game | Equipment building and auto battles | Sam Gilson | Documented | Prototype |
+| [Gear Master 2D](https://sgilson7.github.io/gear-master-2d/) | Game | Tile exploration and auto battles | Sam Gilson | Documented | Prototype |
+| [Graftwood](https://sgilson7.github.io/graftwood/) | Game | Creature-building auto battler | Sam Gilson | Documented | Public |
+| [Honey Hole](https://ptonkle.github.io/honey-hole/) | Game | Game | Peter (ptonkle) | Documented | Public |
+| [Idle Game](https://sgilson7.github.io/idle-game/) | Game | Idle skill progression | Sam Gilson | Documented | Public |
+| [Iron Vector](https://sgilson7.github.io/iron-vector/) | Game | Mech construction and flight | Sam Gilson | Documented | Public |
+| [Level Twenty](https://sgilson7.github.io/level-twenty/) | Game | Team auto battler | Sam Gilson | Documented | Public |
+| [Long Time Comin'](https://sgilson7.github.io/long-time-comin/) | Game | 3D bullet hell | Sam Gilson | Documented | Public |
+| [Lowballer](https://sgilson7.github.io/lowballer/) | Game | Marketplace bargaining | Sam Gilson | Documented | Public |
+| [Mage Tower Battle](https://sgilson7.github.io/mage-tower-battle/) | Game | Spellcraft and tower battles | Sam Gilson | Documented | Public |
+| [Mandible](https://ptonkle.github.io/mandible/) | Game | Ant strategy game | Peter (ptonkle) | Documented | Public |
+| [Protection of the Spheres](https://sgilson7.github.io/pots/) | Game | Team arena battles | Sam Gilson | Documented | Public |
+| [Pursuer](https://sgilson7.github.io/pursuer/) | Game | Survival driving | Sam Gilson | Documented | Public |
+| [Raiders of the Lost Mart](https://sgilson7.github.io/raiders-of-the-lost-mart/) | Game | Co-op extraction shooter | Sam Gilson | Documented | Public |
+| [Ravnica Digest](https://sgilson7.github.io/mtg-hand-of-fate/) | Game | Card-battle adventure | Sam Gilson | Documented | Public |
+| [Ribbit King](https://sgilson7.github.io/ribbit-king/) | Game | Frog golf | Sam Gilson | Documented | Public |
+| [Slushline](https://sgilson7.github.io/slushline/) | Game | Slush-drink production | Sam Gilson | Documented | Public |
+| [Spins](https://sgilson7.github.io/spins/) | Game | Game with three views | Sam Gilson | Documented | Public |
+| [Surfs Up!](https://sgilson7.github.io/surfs-up/) | Game | Source-style surfing | Sam Gilson | Documented | Public |
+| [Vagrancy](https://sgilson7.github.io/vagrancy/) | Game | Physics sword fighting | Sam Gilson | Documented | Public |
+| [MP4 to Transcript](https://sgilson7.github.io/mp4-to-transcript/) | Media tool | Transcribe recordings | Sam Gilson | Documented | Public |
+| [YouTube to MP3](https://sgilson7.github.io/youtube-to-mp3/) | Media tool | Extract audio from video | Sam Gilson | Documented | Public |
+| [PDF Redactor](https://sgilson7.github.io/pdf-redactor/) | Research tool | Review and redact PDFs | Sam Gilson | Documented | Public |
+| [Perturbation Workbench](https://sgilson7.github.io/perturbation-workbench/) | Research tool | Record assignment and chatbot trials | Sam Gilson | Documented | Public |
+| [Manim Calc](https://sgilson7.github.io/builder-setting/journal/) | Teaching tool | Math animation tool | Sam Gilson | Documented | Public |
+| [Tran4Vert](https://tran4code.github.io/tran4vert/) | Training tool | Jump-training sessions and working weights | Keith (tran4code) | Documented | Public |
+<!-- END BUILDER PROJECT CATALOG -->
+
+If you've built something using Builder, you can submit an addition or correction to the [project catalog](docs/builder-projects.json). Include the project name, what it does, who built it (if they want to be named), and a public link or other evidence of its use of Builder. [How the catalog is maintained](docs/project-catalog.md).
 
 ## Documentation
 
@@ -210,11 +235,11 @@ In a project, that runs format and lint, the core, boundary, copy and storage te
 
 ## Credits
 
-Builder is designed by Sam Gilson with Peter (ptonkle), who tested it by building from a clean copy and contributed the view model, the one-door action function, the draw-list renderer, the glossary, the online transport's design, the design journal and the quick check from his games.
+Builder is designed by Sam Gilson with Peter (ptonkle). Peter built from a clean copy of the setting and contributed the view model, action dispatch, draw-list renderer, glossary, online transport design, design journal and quick check from his games.
 
 ## Citation
 
-Cite the version you used. [`CITATION.cff`](CITATION.cff) and [`CITATION.bib`](CITATION.bib) describe this repository. A paper describing Builder is under review, and its reference will be added here when it can be cited.
+Cite the version you used. See [`CITATION.cff`](CITATION.cff) and [`CITATION.bib`](CITATION.bib). A paper describing Builder is under review.
 
 ## License
 

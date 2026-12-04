@@ -16,7 +16,7 @@
 7. Keep `SECOND-ORDER.md` while you work: one row per assumption, surprise, divergence from the plan, or item the person must do, written when you notice it. It is how the person sees what you decided alone. A row that produced a rule names where the rule now lives; a row with status *person* is named in `HANDOFF.md`.
 8. A scripted edit that replaces text asserts that it matched. A count in a document comes from `./scripts/count-tests.sh`.
 9. Do not deploy unless `BRIEF.md`'s Autonomy paragraph says you may. Deploying is otherwise the person's decision (stage 8).
-10. Before handoff, run `./scripts/check.sh` and record the result in `HANDOFF.md`.
+10. Before handoff, run `./scripts/check.sh` and record the result in `HANDOFF.md`. At handoff, prepare a Builder catalog entry for a new project or update the entry for an existing one. Include the project name, what it does, who built it, its relationship to Builder, its status and a public link if it has one. Ask the creator before sharing private project details. If the creator permits a public entry, submit it to the central Builder project catalog and regenerate the README there. Record a pending entry in the handoff when you can't submit it yet.
 
 ## Words
 
