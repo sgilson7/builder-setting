@@ -19,6 +19,10 @@ B4 (plan the corrective dialogue) has no stage of its own. A prompt set writes i
 
 Each stage also leaves an entry in the design journal, where the person reads the build and answers by number. The files above stay the record, and every entry cites their rows. [`journal.md`](journal.md) describes the journal and its entries.
 
+## The project catalog
+
+At handoff, prepare a Builder catalog entry for a new project or update the entry for an existing one. Include the project name, what it does, who built it, its relationship to Builder, its status and a public link if it has one. Ask the creator before sharing private project details. If the creator permits a public entry, submit it to the central Builder project catalog and regenerate the README there. Record a pending entry in the handoff when you can't submit it yet. [`docs/project-catalog.md`](project-catalog.md) says how the catalog is kept.
+
 ## Approving the plan in advance
 
 A person may approve the plan in advance and let the agent run through stages 2 to 6 and 9 without stopping, as the prompt sets in `prompts/sets/` do. That is faster, and it defers the person's review of the plan to after the build. When the stops are set aside, make stage 7 the gate: the person uses the tool and checks a hand-computed case before stage 8. Record in `BRIEF.md` that the plan was approved in advance.

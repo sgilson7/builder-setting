@@ -1,0 +1,22 @@
+name: Builder catalog discovery
+# Weekly and read-only: lists projects that may belong in docs/builder-projects.json
+# and aren't in it, in the run's summary. It changes nothing; a person checks each
+# candidate's Builder evidence, credit and permission before adding a row.
+# An unreadable source fails the run (exit 2) rather than passing as an empty one.
+on:
+  schedule:
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/catalog_discover.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

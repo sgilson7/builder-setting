@@ -1,0 +1,831 @@
+{
+  "schema_version": 1,
+  "projects": [
+    {
+      "id": "vagrancy",
+      "name": "Vagrancy",
+      "kind": "Game",
+      "description": "Physics sword fighting",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/vagrancy/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/vagrancy/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "long-time-comin",
+      "name": "Long Time Comin'",
+      "kind": "Game",
+      "description": "3D bullet hell",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/long-time-comin/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "surfs-up",
+      "name": "Surfs Up!",
+      "kind": "Game",
+      "description": "Source-style surfing",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/surfs-up/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/surfs-up/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "idle-game",
+      "name": "Idle Game",
+      "kind": "Game",
+      "description": "Idle skill progression",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/idle-game/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chum-may-cry",
+      "name": "CHUM MAY CRY",
+      "kind": "Game",
+      "description": "Third-person action game",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/chum-and-slash/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/chum-may-cry/",
+        "https://github.com/sgilson7/chum-and-slash"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chum-scare",
+      "name": "Chum Scare",
+      "kind": "Game",
+      "description": "First-person horror game",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/chum-scare/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/chum-scare/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "choomstar",
+      "name": "Choomstar",
+      "kind": "Game",
+      "description": "Movement shooter missions",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/projects/choomstar/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/choomstar/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chumontillado",
+      "name": "Chumontillado",
+      "kind": "Game",
+      "description": "Multiplayer movement shooter",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/projects/chumontillado/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/chumontillado/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chumworld-arena",
+      "name": "Chumworld Arena",
+      "kind": "Game",
+      "description": "First-person sword duels",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/projects/chumworld-arena/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/chumworld-arena/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "chumworld",
+      "name": "CHUMWORLD",
+      "kind": "Game",
+      "description": "Open-world sword fighting",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/projects/chumworld/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/chumworld/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ravnica-digest",
+      "name": "Ravnica Digest",
+      "kind": "Game",
+      "description": "Card-battle adventure",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/mtg-hand-of-fate/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mage-tower-battle",
+      "name": "Mage Tower Battle",
+      "kind": "Game",
+      "description": "Spellcraft and tower battles",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/mage-tower-battle/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "el-fishing",
+      "name": "Extremely Lifelike Fishing",
+      "kind": "Game",
+      "description": "Kayak and fishing simulation",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/el-fishing/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "pots",
+      "name": "Protection of the Spheres",
+      "kind": "Game",
+      "description": "Team arena battles",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/pots/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "backbeat-pizza",
+      "name": "Backbeat Pizza",
+      "kind": "Game",
+      "description": "Pizza-order deduction",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/backbeat-pizza/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/backbeat-pizza/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "gatecrasher",
+      "name": "Gatecrasher",
+      "kind": "Game",
+      "description": "3D stealth game",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/gatecrasher/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/gatecrasher/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "level-twenty",
+      "name": "Level Twenty",
+      "kind": "Game",
+      "description": "Team auto battler",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/level-twenty/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/level-twenty/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "raiders-of-the-lost-mart",
+      "name": "Raiders of the Lost Mart",
+      "kind": "Game",
+      "description": "Co-op extraction shooter",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/raiders-of-the-lost-mart/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "pursuer",
+      "name": "Pursuer",
+      "kind": "Game",
+      "description": "Survival driving",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/pursuer/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/pursuer/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "graftwood",
+      "name": "Graftwood",
+      "kind": "Game",
+      "description": "Creature-building auto battler",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/graftwood/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/graftwood/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ribbit-king",
+      "name": "Ribbit King",
+      "kind": "Game",
+      "description": "Frog golf",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/ribbit-king/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/ribbit-king/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "food-truck-circus",
+      "name": "Food Truck Circus",
+      "kind": "Game",
+      "description": "Trampoline game",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/food-truck-circus/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/food-truck-circus/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "iron-vector",
+      "name": "Iron Vector",
+      "kind": "Game",
+      "description": "Mech construction and flight",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/iron-vector/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/iron-vector/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "countless-days",
+      "name": "Countless Days",
+      "kind": "Game",
+      "description": "Rhythm game",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/projects/countless-days/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/countless-days/",
+        "https://github.com/sgilson7/BOSU"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "spins",
+      "name": "Spins",
+      "kind": "Game",
+      "description": "Game with three views",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/spins/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "galactic-survivors",
+      "name": "Galactic Survivors",
+      "kind": "Game",
+      "description": "Survival and ability builds",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/galactic-survivors/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/galactic-survivors/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "lowballer",
+      "name": "Lowballer",
+      "kind": "Game",
+      "description": "Marketplace bargaining",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/lowballer/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "slushline",
+      "name": "Slushline",
+      "kind": "Game",
+      "description": "Slush-drink production",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/slushline/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/slushline/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "floodline",
+      "name": "Floodline",
+      "kind": "Game",
+      "description": "Medieval city building",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Prototype",
+      "link": "https://sgilson7.github.io/floodline/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/floodline/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "gear-master",
+      "name": "Gear Master",
+      "kind": "Game",
+      "description": "Equipment building and auto battles",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Prototype",
+      "link": "https://sgilson7.github.io/gear-master/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/gear-master/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "gear-master-2d",
+      "name": "Gear Master 2D",
+      "kind": "Game",
+      "description": "Tile exploration and auto battles",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Prototype",
+      "link": "https://sgilson7.github.io/gear-master-2d/",
+      "evidence": [
+        "https://sgilson7.github.io/games/",
+        "https://sgilson7.github.io/projects/gear-master-2d/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "perturbation-workbench",
+      "name": "Perturbation Workbench",
+      "kind": "Research tool",
+      "description": "Record assignment and chatbot trials",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/perturbation-workbench/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/adoption.md",
+        "https://sgilson7.github.io/projects/perturbation-workbench/"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "pdf-redactor",
+      "name": "PDF Redactor",
+      "kind": "Research tool",
+      "description": "Review and redact PDFs",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/pdf-redactor/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/adoption.md",
+        "https://sgilson7.github.io/projects/pdf-redactor/"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "youtube-to-mp3",
+      "name": "YouTube to MP3",
+      "kind": "Media tool",
+      "description": "Extract audio from video",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/youtube-to-mp3/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "mp4-to-transcript",
+      "name": "MP4 to Transcript",
+      "kind": "Media tool",
+      "description": "Transcribe recordings",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/mp4-to-transcript/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "pdf-signature-adder",
+      "name": "PDF Signature Adder",
+      "kind": "Document tool",
+      "description": "Sign PDFs in the browser",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/pdf-signature-adder/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "bt-lab",
+      "name": "BT Lab",
+      "kind": "Classroom tool",
+      "description": "Trace behavior tree execution",
+      "creator": "Sam Gilson",
+      "relationship": "To confirm",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/vagrancy/bt-lab.html",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://sgilson7.github.io/projects/bt-lab/"
+      ],
+      "notes": "Check actual Builder adoption and date against repository or design journal."
+    },
+    {
+      "id": "packet-alley",
+      "name": "Packet Alley",
+      "kind": "Classroom tool",
+      "description": "Teach TCP/IP through interaction",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/packet-alley/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting#builder",
+        "https://sgilson7.github.io/projects/packet-alley/"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "circus-math-lab",
+      "name": "Circus Math Lab",
+      "kind": "Classroom tool",
+      "description": "Explore math through games",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/food-truck-circus/lab.html",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://sgilson7.github.io/projects/circus-math-lab/",
+        "https://github.com/sgilson7/food-truck-circus"
+      ],
+      "notes": "A page inside the Food Truck Circus repository, which holds Builder's root files."
+    },
+    {
+      "id": "practice-results",
+      "name": "Practice Results",
+      "kind": "Classroom tool",
+      "description": "Aggregate practice results by topic",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/practice-results/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/adoption.md",
+        "https://sgilson7.github.io/projects/practice-results/"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "warm-ups-exit-tickets",
+      "name": "Warm-ups and Exit Tickets",
+      "kind": "Classroom tool",
+      "description": "Build questions from a bank",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/warmups-exit-tickets/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/adoption.md",
+        "https://sgilson7.github.io/projects/warmups-exit-tickets/"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "feedback-drafts",
+      "name": "Feedback Drafts",
+      "kind": "Classroom tool",
+      "description": "Draft rubric-based feedback",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://github.com/sgilson7/feedback-drafts",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting#builder"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "research-discovery-lab",
+      "name": "Research Discovery Lab",
+      "kind": "Classroom tool",
+      "description": "Set up research discovery tools",
+      "creator": "Sam Gilson",
+      "relationship": "To confirm",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/research-discovery-lab/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://sgilson7.github.io/projects/research-discovery-lab/"
+      ],
+      "notes": "Check actual Builder adoption and date against repository or design journal."
+    },
+    {
+      "id": "status-trends",
+      "name": "Status Trends",
+      "kind": "Data tool",
+      "description": "Compare status counts over time",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/status-trends/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting#builder",
+        "https://sgilson7.github.io/projects/status-trends/"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "formula-builder",
+      "name": "Formula Builder",
+      "kind": "Classroom tool",
+      "description": "Make interactive formulas",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/formula-builder/",
+      "evidence": [
+        "https://sgilson7.github.io/tools/",
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": "Verify whether this project preceded Builder or was migrated before assigning a build origin."
+    },
+    {
+      "id": "ape-race",
+      "name": "Ape Race",
+      "kind": "Game",
+      "description": "Vine-swinging racer",
+      "creator": "Peter (ptonkle)",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://ptonkle.github.io/ape-race/",
+      "evidence": [
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md",
+        "https://github.com/sgilson7/builder-setting#builder"
+      ],
+      "notes": "Deployment address pattern documented by Builder; verify current availability, source may be private."
+    },
+    {
+      "id": "mandible",
+      "name": "Mandible",
+      "kind": "Game",
+      "description": "Ant strategy game",
+      "creator": "Peter (ptonkle)",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://ptonkle.github.io/mandible/",
+      "evidence": [
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md",
+        "https://github.com/sgilson7/builder-setting#builder"
+      ],
+      "notes": "Deployment address pattern documented by Builder; verify current availability, source may be private."
+    },
+    {
+      "id": "honey-hole",
+      "name": "Honey Hole",
+      "kind": "Game",
+      "description": "Game",
+      "creator": "Peter (ptonkle)",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://ptonkle.github.io/honey-hole/",
+      "evidence": [
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": "Deployment address pattern documented by Builder; verify current availability, source may be private."
+    },
+    {
+      "id": "crabble",
+      "name": "Crabble",
+      "kind": "Game",
+      "description": "Game with headless AI playtests",
+      "creator": "Peter (ptonkle)",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://ptonkle.github.io/crabble/",
+      "evidence": [
+        "https://github.com/sgilson7/builder-setting/blob/main/docs/house-styles.md"
+      ],
+      "notes": "Deployment address pattern documented by Builder; verify current availability, source may be private."
+    },
+    {
+      "id": "manim-calc",
+      "name": "Manim Calc",
+      "kind": "Teaching tool",
+      "description": "Math animation tool",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/builder-setting/journal/",
+      "evidence": [
+        "https://github.com/sgilson7/builder-setting#builder"
+      ],
+      "notes": "Link is the documented example journal."
+    },
+    {
+      "id": "tran4vert",
+      "name": "Tran4Vert",
+      "kind": "Training tool",
+      "description": "Jump-training sessions and working weights",
+      "creator": "Keith (tran4code)",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://tran4code.github.io/tran4vert/",
+      "evidence": [
+        "https://github.com/tran4code/tran4vert"
+      ],
+      "notes": "Reported by the maintainer; the public repository holds Builder's spec, brief, notebook and triage files."
+    },
+    {
+      "id": "cis110-game-lab",
+      "name": "CIS 110 Game Lab",
+      "kind": "Classroom tool",
+      "description": "Assignment page for a game design project",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/cis110-game-lab/",
+      "evidence": [
+        "https://github.com/sgilson7/cis110-game-lab"
+      ],
+      "notes": "Course material, not student work. The repository holds Builder's root files."
+    },
+    {
+      "id": "cube-circles",
+      "name": "Cube Circles",
+      "kind": "Game",
+      "description": "Simulated economy",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/cube-circles/",
+      "evidence": [
+        "https://github.com/sgilson7/cube-circles"
+      ],
+      "notes": "The repository holds Builder's root files."
+    },
+    {
+      "id": "espiochum",
+      "name": "Espiochum",
+      "kind": "Game",
+      "description": "Third-person stealth game",
+      "creator": "Sam Gilson",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://sgilson7.github.io/espiochum/",
+      "evidence": [
+        "https://github.com/sgilson7/espiochum"
+      ],
+      "notes": "The repository holds Builder's root files and says it was built with Builder."
+    },
+    {
+      "id": "fleeced",
+      "name": "Fleeced",
+      "kind": "Game",
+      "description": "Sheepdogs and hidden wolves",
+      "creator": "Peter (ptonkle)",
+      "relationship": "Documented",
+      "status": "Public",
+      "link": "https://ptonkle.github.io/fleeced/",
+      "evidence": [
+        "https://github.com/ptonkle/fleeced"
+      ],
+      "notes": "The repository holds Builder's root files."
+    }
+  ]
+}
