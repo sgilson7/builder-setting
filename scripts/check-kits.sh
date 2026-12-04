@@ -26,6 +26,14 @@ for kit in "${kits[@]}"; do
   P="$WORK/$kit"
   rm -rf "$P"; mkdir -p "$P"
   (cd "$ROOT/examples/minimal" && tar --exclude=./target --exclude=./dist --exclude=./.venv -cf - .) | (cd "$P" && tar -xf -)
+  # a kit built on another (kit.json "needs") gets that kit's core modules first
+  for need in $("${BUILDER_PYTHON:-python3}" -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1])).get("needs", [])))' "$K/kit.json" 2>/dev/null); do
+    for f in "$KITS/$need"/crates/core/src/*.rs; do
+      m="$(basename "$f" .rs)"
+      cp "$f" "$P/crates/core/src/$m.rs"
+      printf '\npub mod %s;\n' "$m" >> "$P/crates/core/src/lib.rs"
+    done
+  done
   for f in "$K"/crates/core/src/*.rs; do
     m="$(basename "$f" .rs)"
     cp "$f" "$P/crates/core/src/$m.rs"

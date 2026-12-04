@@ -10,6 +10,41 @@ Each kit says three things in its README:
 
 A kit never changes a Builder requirement. When a project copies a kit that changes a reference default, it records the change in the table at the end of its own `BUILDER-SPEC.md` ("Changes to the defaults in this project") and in `SECOND-ORDER.md`. A kit's README gives the row to paste.
 
+## Kit index
+
+One line per kit: its tier and the first of the words a person uses for it. At the start of a project, `python3 tools/kits.py --match` reads the brief's description against every kit's `kit.json` and proposes candidates; the agent reads each one's card and keeps or drops it with a reason, and the opening entry of the journal shows the result (see "Choosing kits at the start" below).
+
+<!-- KIT INDEX: tools/kits.py --write-index -->
+Tier: 0 light, 1 changes a default, 2 heavy, 3 off-origin or copyleft. Each kit's `kit.json` has all its words.
+
+- `3d/` · 0 · 3d, three dimensional, 3-d, first person, camera, fly around
+- `canvas/` · 0 · draw, drawing, sprite, canvas, pixel, tile
+- `codebase-guide/` · 0 · codebase, repository, repo, existing code, how this code works, explain the code
+- `flowscene/` · 0 · request, server, service, microservice, data flow, flows through
+- `manim/` · 2 · manim, math animation, animate the math, animated proof, geometry animation, shapes that change
+- `mobile/` · 1 · phone, tablet, ipad, iphone, touch, touchscreen
+- `office-intake/` · 0 · word document, powerpoint, excel, spreadsheet, design document, pitch
+- `online/` · 3 · online, multiplayer, play with friends, play with a friend, other computer, different computers
+- `privacy/` · 1 · my own file, my file, private, privacy, stays on my computer, never leaves
+- `realtime/` · 0 · platformer, jump, arcade, racing, shooter, dodge
+- `saves/` · 1 · save, saved, progress, come back later, pick up where, resume
+<!-- /KIT INDEX -->
+
+## Choosing kits at the start
+
+Each kit has a `kit.json`: what it is for, the words a person uses for it (not the tool's name), phrases that look like a match and are not, its tier, what it costs and changes, the files a copy leaves in a project, and the card that says when to use it. `tools/kits.py --check` fails when a kit has none, when one is malformed, or when the index above is out of date or longer than one card, so a new kit always reaches the start pack.
+
+The tier decides what the agent may copy without asking:
+
+| Tier | What puts a kit there | Copied without the person's answer when |
+| --- | --- | --- |
+| 0 | light, and changes no reference default | always |
+| 1 | changes a reference default | Autonomy's Kits line is `defaults` or wider, the plan is approved in advance, or the brief names it |
+| 2 | heavy: over 1 MB in the page, a download over 50 MB, or an install outside the project | the Kits line is `any but off-origin`, the plan is approved in advance, or the brief names it |
+| 3 | reaches off the origin (R7), carries a copyleft licence, or moves what children type between devices | never: it waits for the person's answer, even when named |
+
+The opening entry's Kits table (`tools/journal/ENTRIES.md`) puts every candidate in one of three bands, *use*, *ask* or *out*, each with a reason; a kit waiting in *ask* does not stop the build. `scripts/journal_check.py` fails an opening entry with no Kits table, a candidate in no band, a kit the brief names that is not used, a kit whose files are in the project without a *use* row, and a *use* row above tier 0 without its permission. `tests/kitqa.json` holds requests written by an agent that never saw the word lists, each with the kits it should bring up, and requests that need no kit, some using a kit's word in another sense ("save the princess"); `tools/kits.py --qa` fails on a kit not proposed or a kit proposed for a request that needs none.
+
 ## The kits
 
 | Kit | For | Changes |
@@ -24,6 +59,9 @@ A kit never changes a Builder requirement. When a project copies a kit that chan
 | [`codebase-guide/`](codebase-guide/) | a project that explains an existing codebase: excerpts checked against it, the codebase kept read-only, measured and proposed parts kept apart | none |
 | [`manim/`](manim/) | deck and journal animations rendered with Manim, played step by step, with a still for reduced motion; a set of them published as a site with a page per animation | none |
 | [`flowscene/`](flowscene/) | deck animations of how code runs through a system: boxes, marks along the lines between them, and the code at each step, drawn in SVG from a scene file (the template's journal already ships the engine) | none |
+| [`3d/`](3d/) | a world drawn in 3D with WebGL 2: a camera, lit and outlined shapes, see-through shapes, the pixel size and reduced motion decided in the core; needs `realtime/` | none |
+
+For drawing, choose by how many sides the reader sees. A board, a chart or a side-on game is `canvas/`'s; a place or a solid the reader looks at from more than one side is `3d/`'s, which brings its own WebGL renderer and draws nothing with the canvas kit.
 
 For animation, choose by what has to move. A system's requests, replies and events, with the code beside each step, are FlowScene's: they stay text, weigh kilobytes and change with an edit. Mathematics, shapes that turn into other shapes and many objects at once are Manim's: they are rendered to video at build time and cost megabytes. Each kit's README says more, and a deck can use both.
 
@@ -41,4 +79,4 @@ The reference repository runs each kit's core tests inside a copy of the minimal
 
 ## Where the kits come from
 
-The kits collect patterns from games and tools built on Builder or alongside it. Peter (GitHub [ptonkle](https://github.com/ptonkle)), who co-designed Builder, wrote the online transport design, the draw-list renderer and the screenshot path in Mandible and Ape Race. The other sources are the author's own projects: Floodline and Vagrancy (the first transport lessons), Ribbit King, Level Twenty and Raiders of the Lost Mart (online play), Pursuer and Long Time Comin' (realtime input), Slushline (touch screens), Status Trends (privacy), Idle Game and CHUMWORLD (saves), the ToyTalk and SnapClass guides (codebase guides), and Manim Lab, with the SnapClass guide's FlowScene and the MerryQuery deck (Manim animations, and the FlowScene kit, which carries the SnapClass guide's engine at the author's request). Each kit names what it took from which. The code in the kits was written fresh for them.
+The kits collect patterns from games and tools built on Builder or alongside it. Peter (GitHub [ptonkle](https://github.com/ptonkle)), who co-designed Builder, wrote the online transport design, the draw-list renderer and the screenshot path in Mandible and Ape Race. The other sources are the author's own projects: Floodline and Vagrancy (the first transport lessons), Ribbit King, Level Twenty and Raiders of the Lost Mart (online play), Pursuer and Long Time Comin' (realtime input), Slushline (touch screens), Status Trends (privacy), Idle Game and CHUMWORLD (saves), the ToyTalk and SnapClass guides (codebase guides), the author's 3D games, from Long Time Comin' and CHUMWORLD to zoombini pizza and Chum May Cry (the 3D kit, whose WebGL renderer was written fresh because those games' renderers share Peter's skeleton), and Manim Lab, with the SnapClass guide's FlowScene and the MerryQuery deck (Manim animations, and the FlowScene kit, which carries the SnapClass guide's engine at the author's request). Each kit names what it took from which. The code in the kits was written fresh for them.

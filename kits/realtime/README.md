@@ -17,6 +17,10 @@ No reference default. `fx.rs` and `rng.rs` are how a game meets D2 (no floats, c
 
 Add `pub mod ticks;`, `pub mod fx;` and `pub mod rng;` to `crates/core/src/lib.rs` for the ones the project keeps. Replace the example `World` in `ticks.rs` with the game's own.
 
+## When the core outgrows `act`
+
+The template's `api.rs` takes the whole state as JSON on each call to `act` and gives it back. That suits a tool that changes when the reader clicks. Once the core runs a fixed tick, 60 times a second, sending the state both ways on every frame costs more than the tick. Make the switch when the core first gets a clock: the core's `api.rs` owns a `Session` (the world, the clock and the settings), and the shim holds one in a `#[wasm_bindgen]` struct whose methods each forward one call: `new(seed)`, `act(name, value)`, `advance(now_ms)`, `ui()` and, with the canvas kit, `draw_list()`. The shim still decides nothing, so a method that would need a branch is a method on `Session`. `act` stays the way settings and screens come in. Frog Escape (a Builder trial, `frogs-3d`) made the switch this way after its first 60-tick round.
+
 ## Input between ticks
 
 The page reads input once per display frame and hands it to the core with the frame's timestamp. The core runs as many fixed ticks as the time allows. Two things go wrong at the edges, and the kit handles both.

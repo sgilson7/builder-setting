@@ -50,8 +50,16 @@ Two lines the agent reads literally:
 
 - Deploys: `on my word` (the agent deploys when the person says so in the session; the default), `when the checks pass` (the agent publishes with `./scripts/publish.sh` after every passing check), or `never`.
 - Subagents: `none` (the default: one agent does the work, because each subagent rereads the project and runs its own checks, which has cost 180,000 to 670,000 tokens apiece), or what they may do and how many at once.
+- Kits: `ask` (the default: the agent copies only tier 0 kits without your answer), `defaults` (also kits that change a reference default, tier 1), or `any but off-origin` (also heavy kits, tier 2). A kit that reaches off the origin or carries a copyleft licence (tier 3) always waits for your answer.
+- Plan: `read first` (the default) or `approved in advance`. Approved in advance also lets tiers 0 to 2 go ahead.
 
 A paragraph that has worked for one-day builds: *The plan is approved in advance. Where this brief is silent, the agent decides, records the decision in `SECOND-ORDER.md`, and continues. The agent may not loosen a Builder requirement or a boundary test, and may not add a server, an account, analytics or any off-origin request. The agent may create a public repository named ____ and publish it with `./scripts/publish.sh` once `./scripts/check.sh` passes.*
+
+## Kits
+
+`choose`
+
+`choose` lets the agent propose kits from your description (`python3 tools/kits.py --match`); the opening entry of the journal lists the ones it will use, the ones waiting for your permission and the ones it left out. Name kits instead to ask for them, on the first line, as `` `saves`, `mobile` ``, or write `none` for a project that must stay small. A named kit up to tier 2 needs no further answer. `kits/README.md` in Builder has the index.
 
 ## Journal
 

@@ -1,0 +1,4 @@
+{
+ "_about": "Renderer names that mean a CPU is drawing in place of a graphics card. The page reports a match once (act display.software); the core then draws half the pixels each way (crates/core/src/render3d.rs, SOFTWARE_SCALE_PCT).",
+ "software": ["SwiftShader", "llvmpipe", "softpipe", "Software", "Microsoft Basic Render"]
+}

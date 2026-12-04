@@ -1,0 +1,6 @@
+{
+ "_about": "Words the sample scene's page shows. Replace them with the project's own.",
+ "no_webgl": "This browser can't draw in 3D (it has no WebGL 2). Try an up-to-date Chrome, Edge, Firefox or Safari.",
+ "context_lost": "The graphics card stopped drawing for a moment. The picture comes back on its own.",
+ "label": "A ground with a cube, a ball, a cone, a post and a glowing lamp, seen from a camera that circles them"
+}

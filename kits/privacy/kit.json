@@ -1,0 +1,30 @@
+{
+ "name": "privacy",
+ "for": "a tool that handles the reader's own data and promises to keep it on the device",
+ "words": [
+  "my own file",
+  "my file",
+  "private",
+  "privacy",
+  "stays on my computer",
+  "never leaves",
+  "open a file",
+  "personal data",
+  "confidential",
+  "redact",
+  "student data",
+  "grades",
+  "leaves my computer",
+  "bank"
+ ],
+ "not": [],
+ "tier": 1,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [
+  "D4 (tightened)",
+  "D7 (tightened)"
+ ],
+ "files": [],
+ "card": "kits.privacy.what-it-changes"
+}

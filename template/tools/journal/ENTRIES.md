@@ -18,8 +18,9 @@ The design journal is where the person reads the build. Each entry reports one t
 12. A request with more than a few points, or a pasted transcript, chat or a co-designer's notes, gets an *intake* entry and a stop before any code. A small fix goes straight to `TRIAGE.md`.
 13. When the journal has a published address, republish it after every entry. The person reads the published page, and a stale one ("it still says the town is not on main") costs a round of asking.
 14. Cite Builder by card, not by restating it: `card:spec.D20`, `card:claude.r14` (`python3 tools/ask.py --ids "..."` finds one). The opening entry's "What Builder asks of me" comes written with its cards; write only what is particular to this project. `scripts/journal_check.py` fails on a card that does not exist.
+15. The opening entry holds a Kits table (rule 26 of `CLAUDE.md`): every kit `python3 tools/kits.py --match` proposed, and any the agent added, in one of three bands, each with a reason in the person's words. See Kits below.
 
-`scripts/journal_check.py` checks the form of rules 1, 3, 4, 8, 10 and 11, that a *research* entry links a source and an *intake* entry quotes its input, that a *plan* or *mockups* entry holds a picture or an animation, and that every animation is current with its scene file. Whether an entry is right is the person's reading.
+`scripts/journal_check.py` checks the form of rules 1, 3, 4, 8, 10 and 11, that a *research* entry links a source and an *intake* entry quotes its input, that a *plan* or *mockups* entry holds a picture or an animation, rule 15's Kits table against the brief and the project's files, and that every animation is current with its scene file. Whether an entry is right is the person's reading.
 
 ## Kinds
 
@@ -90,6 +91,27 @@ An *against* entry and a *live* entry carry their links as attributes:
 ```
 
 Give each entry an `id` that will not change (the date and a word or two), add its row to the home page's timeline, and update the page's card. For a decision that waits on the person, use `<span class="you">for you</span>` in the stamp.
+
+## Kits
+
+The opening entry's Kits table says which of Builder's kits the build will use, which wait for the person's permission, and which were considered and left out. One row per kit, marked for the check:
+
+```html
+<table data-kits>
+  <tr><th>Kit</th><th>Band</th><th>Why, in your words</th><th>Cost, and what it changes</th><th>Permission</th></tr>
+  <tr data-kit="realtime" data-band="use" data-permit="tier 0"><td>realtime/</td><td>will use</td><td>"jumping", "dodge"</td><td>light</td><td>none needed</td></tr>
+  <tr data-kit="saves" data-band="ask" data-permit="FR-Q2"><td>saves/</td><td>with your permission</td><td>"come back later"</td><td>changes D17 (one store file)</td><td>FR-Q2</td></tr>
+  <tr data-kit="online" data-band="out"><td>online/</td><td>left out</td><td>"play with friends" means on one screen</td><td>off the origin</td><td></td></tr>
+</table>
+```
+
+- `data-band` is `use`, `ask` or `out`. A kit in *ask* has a chip in the same entry and is not copied until the person answers; the build goes on without it.
+- `data-permit` on a *use* row says what allows it: `tier 0`; `named` (the brief's Kits section names it, tier 2 at most); `autonomy` (Autonomy's Kits or Plan line allows its tier, tier 2 at most); or the question ID whose answer allowed it, recorded with `decisions.py --answers`. A tier 3 kit needs an answered question.
+- A *use* row may take part of a kit. Name what it took in `data-files` (paths in the project, space-separated), and say in the row what it left and why ("not `input.js`: the view turns by buttons"). The check fails when a named file is missing.
+- When the person answers, move the row from *ask* to *use* (or *out*) in an *agreed* entry's note and in the table, never by removing the row.
+- An empty table, with a sentence saying no kit was proposed and none was added, is a complete answer.
+
+`scripts/journal_check.py` fails an opening entry with no `data-kits` table, a proposed kit in no band, a kit the brief names that is not in *use*, a `none` brief with a kit in *use*, a kit whose files are in the project with no *use* row, and a *use* row whose permission does not cover its tier.
 
 ## Animations
 

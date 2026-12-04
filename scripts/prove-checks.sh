@@ -50,6 +50,14 @@ expect_failure() {
   fi
 }
 
+plant() {  # plant FILE OLD NEW: a scripted edit that asserts it matched
+  "$PY" - "$1" "$2" "$3" <<'EOF2'
+import sys; p, old, new = sys.argv[1:]; s = open(p).read()
+assert old in s, (p, old)
+open(p, "w").write(s.replace(old, new, 1))
+EOF2
+}
+
 boundary() { cargo test -q -p tool_core --test boundary; }
 browser() { ./scripts/build.sh >/dev/null && BUILDER_ENGINES=chromium BUILDER_IDLE=1 "$PY" tests/browser/check.py; }
 browser_planted() { BUILDER_ENGINES=chromium BUILDER_IDLE=1 "$PY" tests/browser/check.py; }
@@ -266,7 +274,7 @@ open(p, "w").write(s)
 EOF2
 expect_failure "a plan with decisions and an empty notebook" "SECOND-ORDER.md has no rows, but PLAN.md holds decisions" notebook
 
-journal() { env -u CI "$PY" scripts/journal_check.py; }
+journal() { BUILDER_HOME="$ROOT" env -u CI "$PY" scripts/journal_check.py; }   # Builder home: the Kits table is checked against its kits
 
 fresh
 rm -rf "$WORK/p-journal"
@@ -455,6 +463,25 @@ open(p, "w").write(s.replace(old, old + '\n            v.remove("wood");'))
 EOF2
 expect_failure "a migration that loses a field" "the field \"wood\" is gone or changed after loading" kits saves
 
+# The 3d kit: camera-relative drawing, the CPU renderer's smaller picture,
+# reduced motion, and a number in the page's renderer (the page scan reads
+# gl3d.js because the kit's check-kits.list copies it into the project).
+fresh; kit_copy
+plant "$WORK/kits/3d/crates/core/src/render3d.rs" "mul(&Mat4::look(V3::ZERO, self.fwd, V3::UP))" "mul(&Mat4::look(self.eye, self.fwd, V3::UP))"
+expect_failure "a camera matrix that carries the translation" "the_camera_matrix_carries_no_translation" kits 3d
+
+fresh; kit_copy
+plant "$WORK/kits/3d/crates/core/src/render3d.rs" "self.dpr_pct * SOFTWARE_SCALE_PCT / 100" "self.dpr_pct * SOFTWARE_SCALE_PCT / SOFTWARE_SCALE_PCT"
+expect_failure "a CPU renderer drawn at full size" "a_software_renderer_draws_half_as_many_pixels_each_way" kits 3d
+
+fresh; kit_copy
+plant "$WORK/kits/3d/crates/core/src/render3d.rs" "if self.reduced_motion {" "if false {"
+expect_failure "camera motion that ignores reduced motion" "reduced_motion_stills_the_camera_shake_and_nothing_else" kits 3d
+
+fresh; kit_copy
+plant "$WORK/kits/3d/web/gl3d.js" "i += layout.draw_values" "i += 4"
+expect_failure "a number written into the 3D renderer" "gl3d.js" kits 3d
+
 # The style pack and the art pipeline live in template/, not the example.
 mkdir -p "$WORK/leak/template/styles/default" "$WORK/leak/template/web"
 cp "$ROOT/template/styles/default/palette.json" "$WORK/leak/template/styles/default/"
@@ -586,15 +613,68 @@ fresh; builder_copy
 sed -i.bak 's/^## Copying a kit$/## Bringing one in/' "$WORK/b/kits/README.md" && rm "$WORK/b/kits/README.md.bak"
 expect_failure "a renamed heading that BuilderQA's answer depended on" "names card kits.readme.copying-a-kit, which does not exist" cards_in_copy --qa "$WORK/b/tests/builderqa.json"
 
-# Round four (D28-D29): quiet checks, a STATE.md kept current, the deck, the context hooks
-# and the codebase-guide kit; round five: the 300k compaction cap
-plant() {  # plant FILE OLD NEW: a scripted edit that asserts it matched
-  "$PY" - "$1" "$2" "$3" <<'EOF2'
-import sys; p, old, new = sys.argv[1:]; s = open(p).read()
-assert old in s, (p, old)
-open(p, "w").write(s.replace(old, new, 1))
+
+# D31: kits chosen in the open. Manifests, the index and KitQA in a copy of Builder;
+# the opening entry's Kits table in the example's journal.
+kits_in_copy() { BUILDER_HOME="$WORK/b" "$PY" "$WORK/b/template/tools/kits.py" "$@"; }
+kit_json() {  # kit_json KIT PYTHON-EXPR-ON-m: edit a kit.json in the copy
+  "$PY" - "$WORK/b/kits/$1/kit.json" "$2" <<'EOF2'
+import json, sys; p, expr = sys.argv[1:]; m = json.load(open(p)); exec(expr); json.dump(m, open(p, "w"), indent=1)
 EOF2
 }
+
+fresh; builder_copy; rm "$WORK/b/kits/realtime/kit.json"
+expect_failure "a kit with no kit.json" "kits/realtime/ has no kit.json" kits_in_copy --check
+
+fresh; builder_copy; kit_json saves 'del m["tier"]'
+expect_failure "a kit.json with no tier" "saves/kit.json: 'tier' is missing" kits_in_copy --check
+
+fresh; builder_copy; kit_json mobile 'm["words"][0] = "handheld"'
+expect_failure "a kit index out of date with the kit.json files" "kit index is out of date" kits_in_copy --check
+
+fresh; builder_copy; plant "$WORK/b/template/tools/kits.py" "INDEX_WORDS = 6" "INDEX_WORDS = 60"
+(BUILDER_HOME="$WORK/b" "$PY" "$WORK/b/template/tools/kits.py" --write-index >/dev/null)
+expect_failure "a kit index too long for one start-pack card" "no longer fits one card" kits_in_copy --check
+
+fresh; builder_copy; kit_json realtime 'm["words"] = ["zzzz"]'
+expect_failure "a kit whose words no request uses" "expected realtime" kits_in_copy --qa "$WORK/b/tests/kitqa.json"
+
+fresh; builder_copy; kit_json saves 'm["not"] = []'
+expect_failure "a look-alike phrase taken for a kit" "needs no kit, and saves was proposed" kits_in_copy --qa "$WORK/b/tests/kitqa.json"
+
+kits_row() {  # kits_row HTML: a row in the example's (empty) Kits table
+  plant "$WORK/p-journal/index.html" "<th>Permission</th></tr>" "<th>Permission</th></tr>$1"
+}
+brief_add() { printf '%s\n' "$1" >> "$WORK/p/BRIEF.md"; }
+
+fresh; plant "$WORK/p-journal/index.html" "<table data-kits>" "<table>"
+expect_failure "an opening entry with no Kits table" "the opening entry has no Kits table" journal
+
+fresh; plant "$WORK/p/BRIEF.md" "A counter or similarly small" "A counter for a phone, or similarly small"
+expect_failure "a proposed kit the Kits table leaves out" "proposes mobile/ for this description" journal
+
+fresh; brief_add $'\n## Kits\n\n`saves`'
+expect_failure "a kit the brief names that is not used" "names saves, and the Kits table does not have it in use" journal
+
+fresh; mkdir -p "$WORK/p/web/save"; echo "// planted" > "$WORK/p/web/save/store.js"
+expect_failure "a kit copied with no use row" "from the saves kit is in the project" journal
+
+fresh; kits_row '<tr data-kit="saves" data-band="use" data-permit="autonomy"><td>saves/</td></tr>'
+expect_failure "a tier 1 kit used beyond the Autonomy line" "on autonomy, and BRIEF.md's Autonomy Kits and Plan lines allow tier 0" journal
+
+fresh; brief_add $'\n## Kits\n\n`online`'
+kits_row '<tr data-kit="online" data-band="use" data-permit="named"><td>online/</td></tr>'
+expect_failure "a tier 3 kit used without an answer" "a tier 3 kit, without an answered question" journal
+
+fresh; brief_add $'\n## Kits\n\n`none`'
+kits_row '<tr data-kit="canvas" data-band="use" data-permit="tier 0"><td>canvas/</td></tr>'
+expect_failure "a kit used when the brief says none" "says none, and the Kits table uses canvas" journal
+
+fresh; kits_row '<tr data-kit="realtime" data-band="use" data-permit="tier 0" data-files="crates/core/src/ticks.rs"><td>realtime/</td></tr>'
+expect_failure "a use row naming a kit file the project lacks" "taken from the realtime kit, and the project has no crates/core/src/ticks.rs" journal
+
+# Round four (D28-D29): quiet checks, a STATE.md kept current, the deck, the context hooks
+# and the codebase-guide kit; round five: the 300k compaction cap
 
 fresh
 printf '\npub fn   badly_formatted( ) {}\n' >> "$WORK/p/crates/core/src/counter.rs"

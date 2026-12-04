@@ -1,0 +1,31 @@
+{
+ "name": "canvas",
+ "for": "a page drawn on a 2D canvas (or WebGL) from a draw list the core builds",
+ "words": [
+  "draw",
+  "drawing",
+  "sprite",
+  "canvas",
+  "pixel",
+  "tile",
+  "game board",
+  "map",
+  "graphics",
+  "board",
+  "circle",
+  "shape",
+  "look like"
+ ],
+ "not": [
+  "draw a card"
+ ],
+ "tier": 0,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [],
+ "files": [
+  "web/render2d.js",
+  "crates/core/src/draw.rs"
+ ],
+ "card": "kits.canvas.what-it-changes"
+}

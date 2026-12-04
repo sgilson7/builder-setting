@@ -79,7 +79,7 @@ The server binds port 0, so the system picks a free port and two runs never coll
 
 ## Going further: WebGL
 
-Peter's Ape Race takes the same approach to WebGL 2. Its `gl.js` uploads what the core returns and draws it, and takes every size, stride and offset from the core's `numbers()`, so the file holds no layout of its own. Shaders live in `data/shaders/` and take the values a rule depends on as uniforms (D3). The kit does not ship a WebGL renderer; that file is a model for one.
+Peter's Ape Race takes the same approach to WebGL 2. Its `gl.js` uploads what the core returns and draws it, and takes every size, stride and offset from the core's `numbers()`, so the file holds no layout of its own. Shaders live in `data/shaders/` and take the values a rule depends on as uniforms (D3). This kit does not ship a WebGL renderer; [`kits/3d/`](../3d/) does, written fresh on that pattern.
 
 ## Credits
 

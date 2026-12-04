@@ -53,7 +53,7 @@ Each slot changes what the agent does:
 1. Clone Builder into this folder as builder/ and remove its .git; it stays
    as the reference (docs/, kits/, prompts/). Copy builder/template/ to a
    new folder beside it named after the project (lowercase, hyphens), run
-   git init there, and work only there. Read that project's CLAUDE.md in
+   git init there, and work only there. Read that project's CLAUDE.md (or AGENTS.md) in
    full; its rules govern everything below. Then read Builder through its
    cards, not its files: python3 tools/ask.py --start, and ask.py
    "question" (--code for code) before opening anything under builder/

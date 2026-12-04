@@ -1,0 +1,40 @@
+{
+ "name": "online",
+ "for": "play between browsers on different computers, by room code or pasted codes, with rollback",
+ "words": [
+  "online",
+  "multiplayer",
+  "play with friends",
+  "play with a friend",
+  "other computer",
+  "different computers",
+  "room code",
+  "lobby",
+  "versus",
+  "pvp",
+  "co-op",
+  "over the internet",
+  "two players",
+  "different chromebook",
+  "different device",
+  "own house",
+  "from home",
+  "join code",
+  "code to join",
+  "share a code"
+ ],
+ "not": [],
+ "tier": 3,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [
+  "D3",
+  "D4",
+  "R7 declared off-origin feature"
+ ],
+ "files": [
+  "web/net/config.js",
+  "crates/core/src/online.rs"
+ ],
+ "card": "kits.online.what-it-changes"
+}

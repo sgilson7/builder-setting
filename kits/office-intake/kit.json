@@ -1,0 +1,23 @@
+{
+ "name": "office-intake",
+ "for": "a game students designed in Word, PowerPoint and Excel templates",
+ "words": [
+  "word document",
+  "powerpoint",
+  "excel",
+  "spreadsheet",
+  "design document",
+  "pitch",
+  "students designed",
+  "game design doc"
+ ],
+ "not": [],
+ "tier": 0,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [],
+ "files": [
+  "INTAKE.md"
+ ],
+ "card": "kits.office-intake.using-it"
+}

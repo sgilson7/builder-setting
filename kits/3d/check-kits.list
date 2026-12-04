@@ -1,0 +1,8 @@
+# What scripts/check-kits.sh copies into a project beside the kit's core
+# modules, so the project's page and shader scans (boundary.rs) and the copy
+# test read them as a project that copies the kit would.
+web/gl3d.js web/gl3d.js
+web/sample3d.js web/sample3d.js
+data/shaders data/shaders
+data/display.json data/display.json
+data/sample3d.json data/sample3d.json

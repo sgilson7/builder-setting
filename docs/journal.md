@@ -12,6 +12,8 @@ The repository's files stay the record. `SECOND-ORDER.md`, `TRIAGE.md` and `HAND
 
 Before it plans, the agent reads Builder and the brief back to the person. The entry has fixed parts: what Builder asks of the agent, in its own words; what this project adds or changes; facts measured before any edit; numbered rules, each with what holds it; the prefix for questions; where the agent stops; and the questions, each with a recommendation and what it blocks.
 
+It also holds a Kits table (D31). `tools/kits.py --match` reads the description against each kit's `kit.json` and proposes candidates; the agent keeps or drops each with a reason, and the table shows every candidate as *use*, *ask* (waiting on a chip) or *out*. A kit above tier 0 is copied only on the permission its row names, so a kit that changes a default or adds megabytes to the page reaches the person before it reaches the build. [`kits/README.md`](../kits/README.md) has the tiers.
+
 Builder's argument for tests is that an instruction weakens over a long session and a failing test does not. The opening entry applies the same argument to the collaboration. The agent's reading of the rules exists at first only in its context, where a summary can drop it. Written as numbered rules with a column saying what holds each, the reading becomes something the person can correct before the plan is built on it. When the person answers, the rules that apply to every later session go under "Rules agreed for this project" in `CLAUDE.md` and `AGENTS.md`, and the ones the core can enforce become tests. That is the step the notebook takes when a row produces a rule, taken before the work starts:
 
 | Where the rule lives | Who still sees it |

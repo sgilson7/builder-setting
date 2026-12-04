@@ -1,0 +1,30 @@
+{
+ "name": "codebase-guide",
+ "for": "explaining an existing codebase, with excerpts checked against it",
+ "words": [
+  "codebase",
+  "repository",
+  "repo",
+  "existing code",
+  "how this code works",
+  "explain the code",
+  "architecture",
+  "onboarding",
+  "maintainers",
+  "code tour",
+  "put together",
+  "snippet",
+  "restructure",
+  "our app",
+  "old project"
+ ],
+ "not": [],
+ "tier": 0,
+ "page_bytes": 0,
+ "download": "",
+ "changes": [],
+ "files": [
+  "tools/guide/excerpts.py"
+ ],
+ "card": "kits.codebase-guide.what-to-copy"
+}
